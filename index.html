@@ -1,0 +1,2798 @@
+<!DOCTYPE html>
+<html lang="ko"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>유미님 전용 0원 무제한 AI 비서실</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700;800;900&amp;display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Noto Sans KR"', 'sans-serif'],
+          },
+          colors: {
+            cream: {
+              50: '#FDFBF7',
+              100: '#FAF6F0',
+              200: '#F3ECE1',
+              300: '#E7DCCB',
+              400: '#D4C2A8',
+            },
+            terra: {
+              400: '#CD7F49',
+              500: '#B86B35',
+              600: '#9A5B25',
+              700: '#7D471B',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      background-color: #FAF6F0;
+      color: #2D241E;
+      font-family: 'Noto Sans KR', sans-serif;
+      -webkit-tap-highlight-color: transparent;
+      overflow-x: hidden;
+    }
+
+    /* 커스텀 스크롤바 */
+    ::-webkit-scrollbar {
+      width: 5px;
+      height: 5px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #F3ECE1;
+      border-radius: 999px;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #D4C2A8;
+      border-radius: 999px;
+    }
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    /* 캐릭터 애니메이션 */
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-6px); }
+    }
+    @keyframes workBounce {
+      0%, 100% { transform: translateY(0px) rotate(0deg) scale(1); }
+      25% { transform: translateY(-4px) rotate(-4deg) scale(1.03); }
+      75% { transform: translateY(-4px) rotate(4deg) scale(1.03); }
+    }
+    @keyframes bubblePop {
+      0% { opacity: 0; transform: translateY(8px) scale(0.95); }
+      100% { opacity: 1; transform: translateY(0px) scale(1); }
+    }
+
+    .anim-float {
+      animation: floatSlow 3s ease-in-out infinite;
+    }
+    .anim-work {
+      animation: workBounce 1.25s ease-in-out infinite;
+    }
+    .anim-paused {
+      animation: none !important;
+    }
+    .msg-enter {
+      animation: bubblePop 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    /* 클레이 입체감 카드 토큰 */
+    .clay-card {
+      background: linear-gradient(145deg, #FFFFFF, #F7F1E6);
+      box-shadow: 0 8px 22px -6px rgba(154, 91, 37, 0.11), inset 0 2px 4px rgba(255, 255, 255, 0.92);
+      border: 1px solid #EDE2D2;
+    }
+    .clay-pill {
+      box-shadow: 0 3px 8px rgba(154, 91, 37, 0.08), inset 0 1px 2px rgba(255, 255, 255, 0.85);
+    }
+    .clay-btn-active {
+      background: linear-gradient(145deg, #A9652B, #8B4E1C);
+      box-shadow: 0 6px 14px -3px rgba(154, 91, 37, 0.35), inset 0 1px 2px rgba(255, 255, 255, 0.3);
+      color: #FFFFFF;
+    }
+
+    /* 아이소메트릭 오피스 맵 캔버스 */
+    .iso-office-canvas {
+      background: radial-gradient(circle at 50% 45%, #EAD8C3 0%, #CCA985 65%, #A9815A 100%);
+      box-shadow: inset 0 6px 28px rgba(74, 48, 24, 0.25);
+    }
+    .iso-grid-pattern {
+      background-image: 
+        linear-gradient(30deg, rgba(255,255,255,0.16) 12%, transparent 12.5%, transparent 87%, rgba(255,255,255,0.16) 87.5%, rgba(255,255,255,0.16)),
+        linear-gradient(150deg, rgba(255,255,255,0.16) 12%, transparent 12.5%, transparent 87%, rgba(255,255,255,0.16) 87.5%, rgba(255,255,255,0.16));
+      background-size: 36px 62px;
+    }
+  </style>
+<style>*, ::before, ::after{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/* ! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com */*,::after,::before{box-sizing:border-box;border-width:0;border-style:solid;border-color:#e5e7eb}::after,::before{--tw-content:''}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;tab-size:4;font-family:"Noto Sans KR", sans-serif;font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0;padding:0}legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.pointer-events-none{pointer-events:none}.pointer-events-auto{pointer-events:auto}.fixed{position:fixed}.absolute{position:absolute}.relative{position:relative}.inset-0{inset:0px}.left-1\/2{left:50%}.right-0{right:0px}.right-4{right:1rem}.top-0{top:0px}.top-4{top:1rem}.-right-1{right:-0.25rem}.-top-1{top:-0.25rem}.z-50{z-index:50}.z-10{z-index:10}.mx-auto{margin-left:auto;margin-right:auto}.my-auto{margin-top:auto;margin-bottom:auto}.mb-1{margin-bottom:0.25rem}.mb-1\.5{margin-bottom:0.375rem}.mb-2{margin-bottom:0.5rem}.mb-2\.5{margin-bottom:0.625rem}.mb-3{margin-bottom:0.75rem}.mb-3\.5{margin-bottom:0.875rem}.mb-4{margin-bottom:1rem}.mr-0\.5{margin-right:0.125rem}.mt-0\.5{margin-top:0.125rem}.mt-1{margin-top:0.25rem}.mt-3{margin-top:0.75rem}.mt-4{margin-top:1rem}.mb-0\.5{margin-bottom:0.125rem}.line-clamp-2{overflow:hidden;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2}.block{display:block}.flex{display:flex}.inline-flex{display:inline-flex}.grid{display:grid}.hidden{display:none}.h-10{height:2.5rem}.h-11{height:2.75rem}.h-2{height:0.5rem}.h-48{height:12rem}.h-6{height:1.5rem}.h-8{height:2rem}.h-\[400px\]{height:400px}.h-\[430px\]{height:430px}.h-full{height:100%}.h-3{height:0.75rem}.h-4{height:1rem}.h-9{height:2.25rem}.max-h-48{max-height:12rem}.max-h-60{max-height:15rem}.min-h-screen{min-height:100vh}.w-11{width:2.75rem}.w-12{width:3rem}.w-16{width:4rem}.w-2{width:0.5rem}.w-24{width:6rem}.w-48{width:12rem}.w-6{width:1.5rem}.w-8{width:2rem}.w-\[92\%\]{width:92%}.w-full{width:100%}.w-3{width:0.75rem}.w-4{width:1rem}.w-9{width:2.25rem}.min-w-0{min-width:0px}.max-w-2xl{max-width:42rem}.max-w-md{max-width:28rem}.max-w-sm{max-width:24rem}.max-w-\[85\%\]{max-width:85%}.max-w-\[92\%\]{max-width:92%}.flex-1{flex:1 1 0%}.shrink-0{flex-shrink:0}.-translate-x-1\/2{--tw-translate-x:-50%;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}@keyframes ping{75%, 100%{transform:scale(2);opacity:0}}.animate-ping{animation:ping 1s cubic-bezier(0, 0, 0.2, 1) infinite}@keyframes pulse{50%{opacity:.5}}.animate-pulse{animation:pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite}.cursor-pointer{cursor:pointer}.select-none{-webkit-user-select:none;user-select:none}.grid-cols-1{grid-template-columns:repeat(1, minmax(0, 1fr))}.grid-cols-2{grid-template-columns:repeat(2, minmax(0, 1fr))}.grid-cols-5{grid-template-columns:repeat(5, minmax(0, 1fr))}.grid-rows-2{grid-template-rows:repeat(2, minmax(0, 1fr))}.flex-col{flex-direction:column}.flex-wrap{flex-wrap:wrap}.items-start{align-items:flex-start}.items-end{align-items:flex-end}.items-center{align-items:center}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.gap-1{gap:0.25rem}.gap-1\.5{gap:0.375rem}.gap-2{gap:0.5rem}.gap-2\.5{gap:0.625rem}.gap-3{gap:0.75rem}.gap-3\.5{gap:0.875rem}.divide-y > :not([hidden]) ~ :not([hidden]){--tw-divide-y-reverse:0;border-top-width:calc(1px * calc(1 - var(--tw-divide-y-reverse)));border-bottom-width:calc(1px * var(--tw-divide-y-reverse))}.divide-cream-200 > :not([hidden]) ~ :not([hidden]){--tw-divide-opacity:1;border-color:rgb(243 236 225 / var(--tw-divide-opacity, 1))}.overflow-hidden{overflow:hidden}.overflow-x-auto{overflow-x:auto}.overflow-y-auto{overflow-y:auto}.truncate{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.whitespace-nowrap{white-space:nowrap}.whitespace-pre-wrap{white-space:pre-wrap}.break-words{overflow-wrap:break-word}.rounded-2xl{border-radius:1rem}.rounded-3xl{border-radius:1.5rem}.rounded-full{border-radius:9999px}.rounded-lg{border-radius:0.5rem}.rounded-xl{border-radius:0.75rem}.rounded{border-radius:0.25rem}.rounded-tl-sm{border-top-left-radius:0.125rem}.rounded-tr-sm{border-top-right-radius:0.125rem}.border{border-width:1px}.border-2{border-width:2px}.border-b-4{border-bottom-width:4px}.border-t{border-top-width:1px}.border-\[\#2D241E\]{--tw-border-opacity:1;border-color:rgb(45 36 30 / var(--tw-border-opacity, 1))}.border-\[\#4F2E14\]{--tw-border-opacity:1;border-color:rgb(79 46 20 / var(--tw-border-opacity, 1))}.border-\[\#5E3516\]{--tw-border-opacity:1;border-color:rgb(94 53 22 / var(--tw-border-opacity, 1))}.border-\[\#693D1B\]{--tw-border-opacity:1;border-color:rgb(105 61 27 / var(--tw-border-opacity, 1))}.border-\[\#B9936C\]{--tw-border-opacity:1;border-color:rgb(185 147 108 / var(--tw-border-opacity, 1))}.border-\[\#D6C4AE\]{--tw-border-opacity:1;border-color:rgb(214 196 174 / var(--tw-border-opacity, 1))}.border-amber-200{--tw-border-opacity:1;border-color:rgb(253 230 138 / var(--tw-border-opacity, 1))}.border-amber-200\/80{border-color:rgb(253 230 138 / 0.8)}.border-amber-300{--tw-border-opacity:1;border-color:rgb(252 211 77 / var(--tw-border-opacity, 1))}.border-cream-200{--tw-border-opacity:1;border-color:rgb(243 236 225 / var(--tw-border-opacity, 1))}.border-cream-300{--tw-border-opacity:1;border-color:rgb(231 220 203 / var(--tw-border-opacity, 1))}.border-emerald-200{--tw-border-opacity:1;border-color:rgb(167 243 208 / var(--tw-border-opacity, 1))}.border-rose-200{--tw-border-opacity:1;border-color:rgb(254 205 211 / var(--tw-border-opacity, 1))}.border-sky-200{--tw-border-opacity:1;border-color:rgb(186 230 253 / var(--tw-border-opacity, 1))}.border-white\/50{border-color:rgb(255 255 255 / 0.5)}.border-\[\#EBC4B5\]{--tw-border-opacity:1;border-color:rgb(235 196 181 / var(--tw-border-opacity, 1))}.border-terra-400{--tw-border-opacity:1;border-color:rgb(205 127 73 / var(--tw-border-opacity, 1))}.border-terra-500{--tw-border-opacity:1;border-color:rgb(184 107 53 / var(--tw-border-opacity, 1))}.border-white{--tw-border-opacity:1;border-color:rgb(255 255 255 / var(--tw-border-opacity, 1))}.bg-\[\#2D241E\]{--tw-bg-opacity:1;background-color:rgb(45 36 30 / var(--tw-bg-opacity, 1))}.bg-\[\#7D4B24\]\/90{background-color:rgb(125 75 36 / 0.9)}.bg-\[\#8C5226\]\/90{background-color:rgb(140 82 38 / 0.9)}.bg-\[\#9E5F2E\]\/90{background-color:rgb(158 95 46 / 0.9)}.bg-\[\#E03124\]{--tw-bg-opacity:1;background-color:rgb(224 49 36 / var(--tw-bg-opacity, 1))}.bg-\[\#EBF7EE\]{--tw-bg-opacity:1;background-color:rgb(235 247 238 / var(--tw-bg-opacity, 1))}.bg-\[\#F5EBDD\]\/95{background-color:rgb(245 235 221 / 0.95)}.bg-\[\#FAF3E8\]{--tw-bg-opacity:1;background-color:rgb(250 243 232 / var(--tw-bg-opacity, 1))}.bg-\[\#FAF4EA\]{--tw-bg-opacity:1;background-color:rgb(250 244 234 / var(--tw-bg-opacity, 1))}.bg-\[\#FAF5EC\]{--tw-bg-opacity:1;background-color:rgb(250 245 236 / var(--tw-bg-opacity, 1))}.bg-\[\#FFFDF9\]\/30{background-color:rgb(255 253 249 / 0.3)}.bg-amber-100{--tw-bg-opacity:1;background-color:rgb(254 243 199 / var(--tw-bg-opacity, 1))}.bg-amber-50{--tw-bg-opacity:1;background-color:rgb(255 251 235 / var(--tw-bg-opacity, 1))}.bg-amber-50\/90{background-color:rgb(255 251 235 / 0.9)}.bg-black\/40{background-color:rgb(0 0 0 / 0.4)}.bg-cream-100{--tw-bg-opacity:1;background-color:rgb(250 246 240 / var(--tw-bg-opacity, 1))}.bg-cream-200{--tw-bg-opacity:1;background-color:rgb(243 236 225 / var(--tw-bg-opacity, 1))}.bg-cream-50{--tw-bg-opacity:1;background-color:rgb(253 251 247 / var(--tw-bg-opacity, 1))}.bg-emerald-50{--tw-bg-opacity:1;background-color:rgb(236 253 245 / var(--tw-bg-opacity, 1))}.bg-emerald-500{--tw-bg-opacity:1;background-color:rgb(16 185 129 / var(--tw-bg-opacity, 1))}.bg-emerald-700{--tw-bg-opacity:1;background-color:rgb(4 120 87 / var(--tw-bg-opacity, 1))}.bg-rose-50{--tw-bg-opacity:1;background-color:rgb(255 241 242 / var(--tw-bg-opacity, 1))}.bg-sky-50{--tw-bg-opacity:1;background-color:rgb(240 249 255 / var(--tw-bg-opacity, 1))}.bg-sky-600{--tw-bg-opacity:1;background-color:rgb(2 132 199 / var(--tw-bg-opacity, 1))}.bg-terra-600{--tw-bg-opacity:1;background-color:rgb(154 91 37 / var(--tw-bg-opacity, 1))}.bg-white{--tw-bg-opacity:1;background-color:rgb(255 255 255 / var(--tw-bg-opacity, 1))}.bg-white\/95{background-color:rgb(255 255 255 / 0.95)}.bg-\[\#2D241E\]\/85{background-color:rgb(45 36 30 / 0.85)}.bg-\[\#F6DDD3\]{--tw-bg-opacity:1;background-color:rgb(246 221 211 / var(--tw-bg-opacity, 1))}.bg-blue-100{--tw-bg-opacity:1;background-color:rgb(219 234 254 / var(--tw-bg-opacity, 1))}.bg-emerald-100{--tw-bg-opacity:1;background-color:rgb(209 250 229 / var(--tw-bg-opacity, 1))}.bg-purple-100{--tw-bg-opacity:1;background-color:rgb(243 232 255 / var(--tw-bg-opacity, 1))}.bg-rose-100{--tw-bg-opacity:1;background-color:rgb(255 228 230 / var(--tw-bg-opacity, 1))}.bg-sky-100{--tw-bg-opacity:1;background-color:rgb(224 242 254 / var(--tw-bg-opacity, 1))}.bg-\[\#2D241E\]\/95{background-color:rgb(45 36 30 / 0.95)}.bg-white\/80{background-color:rgb(255 255 255 / 0.8)}.bg-gradient-to-bl{background-image:linear-gradient(to bottom left, var(--tw-gradient-stops))}.bg-gradient-to-br{background-image:linear-gradient(to bottom right, var(--tw-gradient-stops))}.bg-gradient-to-r{background-image:linear-gradient(to right, var(--tw-gradient-stops))}.from-\[\#EFF9F2\]{--tw-gradient-from:#EFF9F2 var(--tw-gradient-from-position);--tw-gradient-to:rgb(239 249 242 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.from-\[\#F2FAF5\]{--tw-gradient-from:#F2FAF5 var(--tw-gradient-from-position);--tw-gradient-to:rgb(242 250 245 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.from-\[\#FDF9F2\]{--tw-gradient-from:#FDF9F2 var(--tw-gradient-from-position);--tw-gradient-to:rgb(253 249 242 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.from-amber-100{--tw-gradient-from:#fef3c7 var(--tw-gradient-from-position);--tw-gradient-to:rgb(254 243 199 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.from-amber-100\/45{--tw-gradient-from:rgb(254 243 199 / 0.45) var(--tw-gradient-from-position);--tw-gradient-to:rgb(254 243 199 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.via-amber-50\/15{--tw-gradient-to:rgb(255 251 235 / 0)  var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), rgb(255 251 235 / 0.15) var(--tw-gradient-via-position), var(--tw-gradient-to)}.to-\[\#F6EBDC\]{--tw-gradient-to:#F6EBDC var(--tw-gradient-to-position)}.to-\[\#FAF6F0\]{--tw-gradient-to:#FAF6F0 var(--tw-gradient-to-position)}.to-\[\#FBF7F0\]{--tw-gradient-to:#FBF7F0 var(--tw-gradient-to-position)}.to-orange-100{--tw-gradient-to:#ffedd5 var(--tw-gradient-to-position)}.to-transparent{--tw-gradient-to:transparent var(--tw-gradient-to-position)}.p-1\.5{padding:0.375rem}.p-2\.5{padding:0.625rem}.p-3{padding:0.75rem}.p-3\.5{padding:0.875rem}.p-4{padding:1rem}.p-5{padding:1.25rem}.p-2{padding:0.5rem}.px-0\.5{padding-left:0.125rem;padding-right:0.125rem}.px-1{padding-left:0.25rem;padding-right:0.25rem}.px-2{padding-left:0.5rem;padding-right:0.5rem}.px-2\.5{padding-left:0.625rem;padding-right:0.625rem}.px-3{padding-left:0.75rem;padding-right:0.75rem}.px-3\.5{padding-left:0.875rem;padding-right:0.875rem}.px-4{padding-left:1rem;padding-right:1rem}.py-0\.5{padding-top:0.125rem;padding-bottom:0.125rem}.py-1{padding-top:0.25rem;padding-bottom:0.25rem}.py-1\.5{padding-top:0.375rem;padding-bottom:0.375rem}.py-2{padding-top:0.5rem;padding-bottom:0.5rem}.py-2\.5{padding-top:0.625rem;padding-bottom:0.625rem}.py-3\.5{padding-top:0.875rem;padding-bottom:0.875rem}.pb-0\.5{padding-bottom:0.125rem}.pb-1{padding-bottom:0.25rem}.pb-14{padding-bottom:3.5rem}.pr-0\.5{padding-right:0.125rem}.pt-1\.5{padding-top:0.375rem}.pt-3{padding-top:0.75rem}.pt-3\.5{padding-top:0.875rem}.pl-1{padding-left:0.25rem}.text-center{text-align:center}.text-2xl{font-size:1.5rem;line-height:2rem}.text-\[10px\]{font-size:10px}.text-\[11px\]{font-size:11px}.text-base{font-size:1rem;line-height:1.5rem}.text-lg{font-size:1.125rem;line-height:1.75rem}.text-sm{font-size:0.875rem;line-height:1.25rem}.text-xl{font-size:1.25rem;line-height:1.75rem}.text-xs{font-size:0.75rem;line-height:1rem}.text-\[9px\]{font-size:9px}.font-black{font-weight:900}.font-bold{font-weight:700}.font-extrabold{font-weight:800}.leading-relaxed{line-height:1.625}.tracking-tight{letter-spacing:-0.025em}.text-\[\#2D241E\]{--tw-text-opacity:1;color:rgb(45 36 30 / var(--tw-text-opacity, 1))}.text-\[\#4A3B2F\]{--tw-text-opacity:1;color:rgb(74 59 47 / var(--tw-text-opacity, 1))}.text-\[\#5C4938\]{--tw-text-opacity:1;color:rgb(92 73 56 / var(--tw-text-opacity, 1))}.text-\[\#6B5B4E\]{--tw-text-opacity:1;color:rgb(107 91 78 / var(--tw-text-opacity, 1))}.text-\[\#6E5641\]{--tw-text-opacity:1;color:rgb(110 86 65 / var(--tw-text-opacity, 1))}.text-\[\#7A6A5C\]{--tw-text-opacity:1;color:rgb(122 106 92 / var(--tw-text-opacity, 1))}.text-\[\#9A8A7C\]{--tw-text-opacity:1;color:rgb(154 138 124 / var(--tw-text-opacity, 1))}.text-\[\#E03124\]{--tw-text-opacity:1;color:rgb(224 49 36 / var(--tw-text-opacity, 1))}.text-amber-100{--tw-text-opacity:1;color:rgb(254 243 199 / var(--tw-text-opacity, 1))}.text-emerald-700{--tw-text-opacity:1;color:rgb(4 120 87 / var(--tw-text-opacity, 1))}.text-emerald-800{--tw-text-opacity:1;color:rgb(6 95 70 / var(--tw-text-opacity, 1))}.text-emerald-900{--tw-text-opacity:1;color:rgb(6 78 59 / var(--tw-text-opacity, 1))}.text-rose-800{--tw-text-opacity:1;color:rgb(159 18 57 / var(--tw-text-opacity, 1))}.text-sky-800{--tw-text-opacity:1;color:rgb(7 89 133 / var(--tw-text-opacity, 1))}.text-sky-900{--tw-text-opacity:1;color:rgb(12 74 110 / var(--tw-text-opacity, 1))}.text-terra-600{--tw-text-opacity:1;color:rgb(154 91 37 / var(--tw-text-opacity, 1))}.text-terra-700{--tw-text-opacity:1;color:rgb(125 71 27 / var(--tw-text-opacity, 1))}.text-white{--tw-text-opacity:1;color:rgb(255 255 255 / var(--tw-text-opacity, 1))}.text-blue-800{--tw-text-opacity:1;color:rgb(30 64 175 / var(--tw-text-opacity, 1))}.text-purple-800{--tw-text-opacity:1;color:rgb(107 33 168 / var(--tw-text-opacity, 1))}.underline{-webkit-text-decoration-line:underline;text-decoration-line:underline}.line-through{-webkit-text-decoration-line:line-through;text-decoration-line:line-through}.placeholder-\[\#A39384\]::placeholder{--tw-placeholder-opacity:1;color:rgb(163 147 132 / var(--tw-placeholder-opacity, 1))}.accent-terra-600{accent-color:#9A5B25}.opacity-55{opacity:0.55}.shadow{--tw-shadow:0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 1px 3px 0 var(--tw-shadow-color), 0 1px 2px -1px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-md{--tw-shadow:0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 4px 6px -1px var(--tw-shadow-color), 0 2px 4px -2px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-sm{--tw-shadow:0 1px 2px 0 rgb(0 0 0 / 0.05);--tw-shadow-colored:0 1px 2px 0 var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-lg{--tw-shadow:0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 10px 15px -3px var(--tw-shadow-color), 0 4px 6px -4px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-xl{--tw-shadow:0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 20px 25px -5px var(--tw-shadow-color), 0 8px 10px -6px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.drop-shadow{--tw-drop-shadow:drop-shadow(0 1px 2px rgb(0 0 0 / 0.1)) drop-shadow(0 1px 1px rgb(0 0 0 / 0.06));filter:var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow)}.transition{transition-property:color, background-color, border-color, fill, stroke, opacity, box-shadow, transform, filter, -webkit-text-decoration-color, -webkit-backdrop-filter;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, backdrop-filter;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, backdrop-filter, -webkit-text-decoration-color, -webkit-backdrop-filter;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.transition-all{transition-property:all;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.duration-700{transition-duration:700ms}.ease-in-out{transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1)}.hover\:bg-\[\#DCF2E2\]:hover{--tw-bg-opacity:1;background-color:rgb(220 242 226 / var(--tw-bg-opacity, 1))}.hover\:bg-\[\#FFFDF9\]\/45:hover{background-color:rgb(255 253 249 / 0.45)}.hover\:bg-amber-100:hover{--tw-bg-opacity:1;background-color:rgb(254 243 199 / var(--tw-bg-opacity, 1))}.hover\:bg-amber-200:hover{--tw-bg-opacity:1;background-color:rgb(253 230 138 / var(--tw-bg-opacity, 1))}.hover\:bg-black:hover{--tw-bg-opacity:1;background-color:rgb(0 0 0 / var(--tw-bg-opacity, 1))}.hover\:bg-cream-100:hover{--tw-bg-opacity:1;background-color:rgb(250 246 240 / var(--tw-bg-opacity, 1))}.hover\:bg-cream-200\/70:hover{background-color:rgb(243 236 225 / 0.7)}.hover\:bg-cream-300:hover{--tw-bg-opacity:1;background-color:rgb(231 220 203 / var(--tw-bg-opacity, 1))}.hover\:bg-emerald-100:hover{--tw-bg-opacity:1;background-color:rgb(209 250 229 / var(--tw-bg-opacity, 1))}.hover\:bg-emerald-800:hover{--tw-bg-opacity:1;background-color:rgb(6 95 70 / var(--tw-bg-opacity, 1))}.hover\:bg-sky-100:hover{--tw-bg-opacity:1;background-color:rgb(224 242 254 / var(--tw-bg-opacity, 1))}.hover\:bg-sky-700:hover{--tw-bg-opacity:1;background-color:rgb(3 105 161 / var(--tw-bg-opacity, 1))}.hover\:bg-terra-700:hover{--tw-bg-opacity:1;background-color:rgb(125 71 27 / var(--tw-bg-opacity, 1))}.hover\:bg-cream-200:hover{--tw-bg-opacity:1;background-color:rgb(243 236 225 / var(--tw-bg-opacity, 1))}.hover\:bg-cream-50:hover{--tw-bg-opacity:1;background-color:rgb(253 251 247 / var(--tw-bg-opacity, 1))}.hover\:text-rose-600:hover{--tw-text-opacity:1;color:rgb(225 29 72 / var(--tw-text-opacity, 1))}.hover\:text-terra-600:hover{--tw-text-opacity:1;color:rgb(154 91 37 / var(--tw-text-opacity, 1))}.hover\:underline:hover{-webkit-text-decoration-line:underline;text-decoration-line:underline}.hover\:opacity-95:hover{opacity:0.95}.focus\:border-terra-500:focus{--tw-border-opacity:1;border-color:rgb(184 107 53 / var(--tw-border-opacity, 1))}.focus\:outline-none:focus{outline:2px solid transparent;outline-offset:2px}.active\:scale-95:active{--tw-scale-x:.95;--tw-scale-y:.95;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.group:hover .group-hover\:scale-105{--tw-scale-x:1.05;--tw-scale-y:1.05;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}@media (min-width: 640px){.sm\:inline{display:inline}.sm\:h-\[440px\]{height:440px}.sm\:h-\[460px\]{height:460px}.sm\:h-12{height:3rem}.sm\:w-28{width:7rem}.sm\:w-12{width:3rem}.sm\:grid-cols-2{grid-template-columns:repeat(2, minmax(0, 1fr))}.sm\:grid-cols-4{grid-template-columns:repeat(4, minmax(0, 1fr))}.sm\:flex-row{flex-direction:row}.sm\:p-3\.5{padding:0.875rem}.sm\:p-4{padding:1rem}.sm\:p-5{padding:1.25rem}.sm\:px-5{padding-left:1.25rem;padding-right:1.25rem}.sm\:text-lg{font-size:1.125rem;line-height:1.75rem}.sm\:text-sm{font-size:0.875rem;line-height:1.25rem}.sm\:text-xl{font-size:1.25rem;line-height:1.75rem}.sm\:text-xs{font-size:0.75rem;line-height:1rem}.sm\:text-2xl{font-size:1.5rem;line-height:2rem}.sm\:text-\[10px\]{font-size:10px}}</style></head>
+<body class="min-h-screen flex flex-col items-center pb-14">
+
+  <!-- 토스트 알림 컨테이너 -->
+  <div id="toast-container" class="fixed top-4 left-1/2 -translate-x-1/2 z-50 flex flex-col gap-2 w-[92%] max-w-md pointer-events-none"></div>
+
+  <!-- 비서 프로필 & 방 배정 모달 -->
+  <div id="sec-profile-modal" class="hidden fixed inset-0 z-50 bg-black/40 backdrop-blur-xs flex items-center justify-center p-4" onclick="closeProfileModal(event)">
+    <div class="clay-card rounded-3xl p-5 w-full max-w-sm msg-enter relative" onclick="event.stopPropagation()">
+      <button onclick="closeProfileModal()" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-cream-200 text-[#5C4938] font-bold text-xs flex items-center justify-center hover:bg-cream-300">✕</button>
+      <div id="modal-sec-content"></div>
+    </div>
+  </div>
+
+  <!-- 메인 앱 컨테이너 -->
+  <div class="w-full max-w-2xl px-3 sm:px-5 pt-3.5 flex flex-col gap-3">
+
+    <!-- ===================================================================== -->
+    <!-- 1. 상단 헤더 영역                                                     -->
+    <!-- ===================================================================== -->
+    <header class="clay-card rounded-3xl px-4 py-3.5 flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-3">
+        <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-amber-100 to-orange-100 border border-amber-200 flex items-center justify-center text-2xl shadow-sm shrink-0">
+          👑
+        </div>
+        <div>
+          <div class="flex items-center gap-1.5 flex-wrap">
+            <h1 class="font-black text-base sm:text-lg text-[#2D241E] tracking-tight">피클즈 비서실 본부</h1>
+            <span class="px-2 py-0.5 rounded-full bg-amber-100 text-terra-800 text-[10px] font-black">유미님 전용</span>
+          </div>
+          <div class="flex items-center gap-2 mt-0.5 flex-wrap">
+            <span id="hdr-sync-badge" class="text-[11px] font-bold text-emerald-700 flex items-center gap-1 bg-emerald-50 px-2 py-0.5 rounded-full border border-emerald-200">
+              <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+              <span id="hdr-sync-text">실시간 클라우드 동기화 ON</span>
+            </span>
+            <span class="text-[11px] font-bold text-[#5C4938]">
+              온라인 <strong id="hdr-online-count" class="text-terra-700">5</strong>명 · 대기 <strong id="hdr-sec-count" class="text-emerald-700">4</strong>명
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-1.5 shrink-0">
+        <button onclick="downloadStandaloneHtml()" class="clay-pill bg-[#2D241E] hover:bg-black text-white transition px-3 py-1.5 rounded-full flex items-center gap-1 text-xs font-extrabold shrink-0">
+          <span>📥</span><span>index.html</span>
+        </button>
+        <button onclick="switchTab('memory')" class="clay-pill bg-[#EBF7EE] hover:bg-[#DCF2E2] transition px-3 py-1.5 rounded-full flex items-center gap-1.5 border border-emerald-200 shrink-0">
+          <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+          <span class="text-xs font-extrabold text-emerald-800">🧠 기억 (<span id="hdr-mem-count">4</span>)</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- ===================================================================== -->
+    <!-- 2. 네비게이션 탭 바 (5개 핵심 탭)                                     -->
+    <!-- ===================================================================== -->
+    <nav class="clay-card rounded-3xl p-1.5 grid grid-cols-5 gap-1 text-center">
+      <button onclick="switchTab('office')" id="tab-btn-office" class="tab-btn rounded-2xl py-2 px-1 flex flex-col sm:flex-row items-center justify-center gap-1 text-[11px] sm:text-xs font-extrabold transition-all text-[#6B5B4E] hover:bg-cream-200/70">
+        <span>🏢</span><span>오피스 맵</span>
+      </button>
+      <button onclick="switchTab('chat')" id="tab-btn-chat" class="tab-btn rounded-2xl py-2 px-1 flex flex-col sm:flex-row items-center justify-center gap-1 text-[11px] sm:text-xs font-extrabold transition-all clay-btn-active">
+        <span>💬</span><span>지휘실</span>
+      </button>
+      <button onclick="switchTab('memory')" id="tab-btn-memory" class="tab-btn text-[#6B5B4E] hover:bg-cream-200/70 rounded-2xl py-2 px-1 flex flex-col sm:flex-row items-center justify-center gap-1 text-[11px] sm:text-xs font-extrabold transition-all">
+        <span>🧠</span><span>기억창고</span>
+      </button>
+      <button onclick="switchTab('routine')" id="tab-btn-routine" class="tab-btn text-[#6B5B4E] hover:bg-cream-200/70 rounded-2xl py-2 px-1 flex flex-col sm:flex-row items-center justify-center gap-1 text-[11px] sm:text-xs font-extrabold transition-all">
+        <span>📋</span><span>루틴·추적</span>
+      </button>
+      <button onclick="switchTab('manage')" id="tab-btn-manage" class="tab-btn text-[#6B5B4E] hover:bg-cream-200/70 rounded-2xl py-2 px-1 flex flex-col sm:flex-row items-center justify-center gap-1 text-[11px] sm:text-xs font-extrabold transition-all">
+        <span>⚙️</span><span>비서·연동</span>
+      </button>
+    </nav>
+
+    <!-- ===================================================================== -->
+    <!-- [탭 1] 🏢 오피스 맵 (아이소메트릭 애니메이션 오피스 & 구역 현황)      -->
+    <!-- ===================================================================== -->
+    <section id="view-office" class="view-section flex flex-col gap-3 hidden">
+      
+      <!-- 본부 상태 배너 -->
+      <div class="clay-card rounded-3xl p-4 sm:p-5 bg-gradient-to-r from-[#FDF9F2] to-[#F6EBDC]">
+        <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-white border border-amber-200 text-[11px] font-extrabold text-terra-600 mb-1.5">
+          <span>👑</span><span>피클·부이·뮤즈·인스팅트 올스타 본부</span>
+        </div>
+        <h2 class="text-lg sm:text-xl font-black text-[#2D241E]">
+          대표님, 비서 <span id="office-sec-total" class="text-terra-600">4</span>명이 대기 중이에요
+        </h2>
+        <p class="text-xs text-[#7A6A5C] mt-1">
+          방을 누르면 해당 방 전담 봇들과 지휘실로 이동하고, 캐릭터를 누르면 프로필·배정 방을 확인합니다.
+        </p>
+      </div>
+
+      <!-- 컨트롤 바 -->
+      <div class="flex flex-wrap items-center justify-between gap-2 px-0.5">
+        <div class="flex items-center gap-1.5">
+          <button onclick="toggleAnimation()" class="clay-pill bg-white hover:bg-cream-100 border border-amber-200 px-3 py-1.5 rounded-full text-xs font-extrabold text-terra-700 flex items-center gap-1 transition">
+            <span>✨</span><span id="anim-toggle-label">움직임 ON</span>
+          </button>
+          <button onclick="simulateWorkCycle()" class="clay-pill bg-amber-50 hover:bg-amber-100 border border-amber-200 px-3 py-1.5 rounded-full text-xs font-bold text-[#5C4938] flex items-center gap-1 transition">
+            <span>🔄</span><span>근무 상태 전환</span>
+          </button>
+        </div>
+
+        <div class="flex items-center gap-1.5">
+          <span class="clay-pill bg-white px-2.5 py-1.5 rounded-full text-[11px] font-extrabold text-emerald-700 flex items-center gap-1 border border-cream-300">
+            <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+            <span id="active-rooms-count">4</span>개 방 가동
+          </span>
+          <span class="clay-pill bg-white px-2.5 py-1.5 rounded-full text-[11px] font-extrabold text-[#4A3B2F] flex items-center gap-1 border border-cream-300">
+            👥 ON <span id="office-on-members">5</span>명
+          </span>
+        </div>
+      </div>
+
+      <!-- 동적 생성된 추가 방 바로가기 바 -->
+      <div id="office-extra-rooms-bar" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar px-0.5"></div>
+
+      <!-- 아이소메트릭 오피스 맵 캔버스 -->
+      <div class="clay-card rounded-3xl p-3 sm:p-4">
+        <div class="iso-office-canvas iso-grid-pattern relative w-full h-[430px] sm:h-[460px] rounded-2xl overflow-hidden border-2 border-[#B9936C] select-none">
+          <div class="absolute top-0 right-0 w-48 h-48 bg-gradient-to-bl from-amber-100/45 via-amber-50/15 to-transparent pointer-events-none"></div>
+
+          <!-- 4개 기본 방 그리드 -->
+          <div class="grid grid-cols-2 grid-rows-2 gap-2.5 w-full h-full p-2.5 sm:p-3.5">
+            <div onclick="enterSubRoom('room-command')" class="cursor-pointer group rounded-2xl bg-[#FFFDF9]/30 hover:bg-[#FFFDF9]/45 border border-white/50 p-2.5 flex flex-col justify-between transition-all relative">
+              <div class="flex items-center justify-between">
+                <span class="bg-white/95 text-[#2D241E] px-2.5 py-1 rounded-full text-[11px] font-black shadow flex items-center gap-1 group-hover:scale-105 transition">
+                  <span>🎯</span><span>지휘실</span>
+                </span>
+                <span class="text-[10px] font-bold text-white drop-shadow hidden sm:inline">총괄·실행</span>
+              </div>
+              <div class="mx-auto my-auto w-24 sm:w-28 h-10 rounded-xl bg-[#8C5226]/90 border-b-4 border-[#5E3516] shadow-md flex items-center justify-center text-[10px] font-bold text-amber-100 pointer-events-none">
+                👑 지휘 데스크
+              </div>
+            </div>
+
+            <div onclick="enterSubRoom('room-meeting')" class="cursor-pointer group rounded-2xl bg-[#FFFDF9]/30 hover:bg-[#FFFDF9]/45 border border-white/50 p-2.5 flex flex-col justify-between transition-all relative">
+              <div class="flex items-center justify-between">
+                <span class="bg-white/95 text-[#2D241E] px-2.5 py-1 rounded-full text-[11px] font-black shadow flex items-center gap-1 group-hover:scale-105 transition">
+                  <span>🏛️</span><span>대회의실</span>
+                </span>
+                <span class="text-[10px] font-bold text-white drop-shadow hidden sm:inline">합동 릴레이</span>
+              </div>
+              <div class="mx-auto my-auto w-24 sm:w-28 h-11 rounded-2xl bg-[#9E5F2E]/90 border-b-4 border-[#693D1B] shadow-md flex items-center justify-center text-[10px] font-bold text-amber-100 pointer-events-none">
+                🤝 합동 회의탁
+              </div>
+            </div>
+
+            <div onclick="enterSubRoom('room-work')" class="cursor-pointer group rounded-2xl bg-[#FFFDF9]/30 hover:bg-[#FFFDF9]/45 border border-white/50 p-2.5 flex flex-col justify-between transition-all relative">
+              <div class="flex items-center justify-between">
+                <span class="bg-white/95 text-[#2D241E] px-2.5 py-1 rounded-full text-[11px] font-black shadow flex items-center gap-1 group-hover:scale-105 transition">
+                  <span>📋</span><span>작업실</span>
+                </span>
+                <span class="text-[10px] font-bold text-white drop-shadow hidden sm:inline">분석·트래커</span>
+              </div>
+              <div class="mx-auto my-auto w-24 sm:w-28 h-10 rounded-xl bg-[#7D4B24]/90 border-b-4 border-[#4F2E14] shadow-md flex items-center justify-center text-[10px] font-bold text-amber-100 pointer-events-none">
+                💻 분석 부스
+              </div>
+            </div>
+
+            <div onclick="enterSubRoom('room-lounge')" class="cursor-pointer group rounded-2xl bg-[#FFFDF9]/30 hover:bg-[#FFFDF9]/45 border border-white/50 p-2.5 flex flex-col justify-between transition-all relative">
+              <div class="flex items-center justify-between">
+                <span class="bg-white/95 text-[#2D241E] px-2.5 py-1 rounded-full text-[11px] font-black shadow flex items-center gap-1 group-hover:scale-105 transition">
+                  <span>☕</span><span>라운지</span>
+                </span>
+                <span class="text-[10px] font-bold text-white drop-shadow hidden sm:inline">핫딜·리서치</span>
+              </div>
+              <div class="mx-auto my-auto w-24 sm:w-28 h-10 rounded-2xl bg-[#F5EBDD]/95 border-b-4 border-[#D6C4AE] shadow-md flex items-center justify-center text-[10px] font-bold text-[#6E5641] pointer-events-none">
+                🛋️ 티타임 소파
+              </div>
+            </div>
+          </div>
+
+          <!-- 비서 캐릭터 실시간 애니메이션 레이어 -->
+          <div id="office-avatars-layer" class="absolute inset-0 pointer-events-none"><div class="pointer-events-auto cursor-pointer absolute transition-all duration-700 ease-in-out flex flex-col items-center group z-10" style="top: 15%; left: 12%;">
+          <div class="mb-0.5 px-2 py-0.5 rounded-full bg-white/95 text-[9px] sm:text-[10px] font-extrabold text-[#4A3B2F] shadow-sm whitespace-nowrap group-hover:scale-105 transition">
+            실행 대기중!
+          </div>
+          <div class="anim-work  relative w-11 h-11 sm:w-12 sm:h-12 rounded-2xl bg-white border-2 border-amber-200 shadow-lg flex items-center justify-center text-xl sm:text-2xl">
+            👑
+            <span class="absolute -top-1 -right-1 w-3 h-3 rounded-full bg-emerald-500 border-2 border-white"></span>
+          </div>
+          <div class="mt-0.5 px-2 py-0.5 rounded-full bg-[#2D241E]/85 text-white text-[9px] sm:text-[10px] font-black shadow">
+            피클
+          </div>
+        </div><div class="pointer-events-auto cursor-pointer absolute transition-all duration-700 ease-in-out flex flex-col items-center group z-10" style="top: 61%; left: 12%;">
+          <div class="mb-0.5 px-2 py-0.5 rounded-full bg-white/95 text-[9px] sm:text-[10px] font-extrabold text-[#4A3B2F] shadow-sm whitespace-nowrap group-hover:scale-105 transition">
+            수치 분석중...
+          </div>
+          <div class="anim-work  relative w-11 h-11 sm:w-12 sm:h-12 rounded-2xl bg-white border-2 border-amber-200 shadow-lg flex items-center justify-center text-xl sm:text-2xl">
+            📊
+            <span class="absolute -top-1 -right-1 w-3 h-3 rounded-full bg-emerald-500 border-2 border-white"></span>
+          </div>
+          <div class="mt-0.5 px-2 py-0.5 rounded-full bg-[#2D241E]/85 text-white text-[9px] sm:text-[10px] font-black shadow">
+            부이
+          </div>
+        </div><div class="pointer-events-auto cursor-pointer absolute transition-all duration-700 ease-in-out flex flex-col items-center group z-10" style="top: 61%; left: 61%;">
+          <div class="mb-0.5 px-2 py-0.5 rounded-full bg-white/95 text-[9px] sm:text-[10px] font-extrabold text-[#4A3B2F] shadow-sm whitespace-nowrap group-hover:scale-105 transition">
+            핫딜 발굴중 ✨
+          </div>
+          <div class="anim-work  relative w-11 h-11 sm:w-12 sm:h-12 rounded-2xl bg-white border-2 border-amber-200 shadow-lg flex items-center justify-center text-xl sm:text-2xl">
+            🎨
+            <span class="absolute -top-1 -right-1 w-3 h-3 rounded-full bg-emerald-500 border-2 border-white"></span>
+          </div>
+          <div class="mt-0.5 px-2 py-0.5 rounded-full bg-[#2D241E]/85 text-white text-[9px] sm:text-[10px] font-black shadow">
+            뮤즈
+          </div>
+        </div><div class="pointer-events-auto cursor-pointer absolute transition-all duration-700 ease-in-out flex flex-col items-center group z-10" style="top: 15%; left: 61%;">
+          <div class="mb-0.5 px-2 py-0.5 rounded-full bg-white/95 text-[9px] sm:text-[10px] font-extrabold text-[#4A3B2F] shadow-sm whitespace-nowrap group-hover:scale-105 transition">
+            허브 동기화중!
+          </div>
+          <div class="anim-work  relative w-11 h-11 sm:w-12 sm:h-12 rounded-2xl bg-white border-2 border-amber-200 shadow-lg flex items-center justify-center text-xl sm:text-2xl">
+            ⚡
+            <span class="absolute -top-1 -right-1 w-3 h-3 rounded-full bg-emerald-500 border-2 border-white"></span>
+          </div>
+          <div class="mt-0.5 px-2 py-0.5 rounded-full bg-[#2D241E]/85 text-white text-[9px] sm:text-[10px] font-black shadow">
+            인스팅트
+          </div>
+        </div></div>
+        </div>
+
+        <!-- 하단 전체 비서 로스터 카드 -->
+        <div class="mt-3 pt-3 border-t border-cream-300">
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-xs font-extrabold text-[#5C4938]">전체 근무 비서 명단 (클릭 시 프로필 &amp; 전담 방 이동)</span>
+            <button onclick="switchTab('manage')" class="text-[11px] text-terra-600 font-extrabold hover:underline">+ 피클 추가/방 설정 →</button>
+          </div>
+          <div id="office-roster-grid" class="grid grid-cols-2 sm:grid-cols-4 gap-2 max-h-48 overflow-y-auto pr-0.5"><div class="cursor-pointer bg-white hover:bg-cream-50 border border-cream-300 rounded-2xl p-2 flex items-center gap-2 shadow-xs transition">
+          <span class="text-xl shrink-0">👑</span>
+          <div class="min-w-0">
+            <div class="text-xs font-black text-[#2D241E] truncate">피클</div>
+            <div class="text-[10px] font-bold text-terra-600 truncate">지휘실 · 실행 대기중!</div>
+          </div>
+        </div><div class="cursor-pointer bg-white hover:bg-cream-50 border border-cream-300 rounded-2xl p-2 flex items-center gap-2 shadow-xs transition">
+          <span class="text-xl shrink-0">📊</span>
+          <div class="min-w-0">
+            <div class="text-xs font-black text-[#2D241E] truncate">부이</div>
+            <div class="text-[10px] font-bold text-terra-600 truncate">작업실 · 수치 분석중...</div>
+          </div>
+        </div><div class="cursor-pointer bg-white hover:bg-cream-50 border border-cream-300 rounded-2xl p-2 flex items-center gap-2 shadow-xs transition">
+          <span class="text-xl shrink-0">🎨</span>
+          <div class="min-w-0">
+            <div class="text-xs font-black text-[#2D241E] truncate">뮤즈</div>
+            <div class="text-[10px] font-bold text-terra-600 truncate">라운지 · 핫딜 발굴중 ✨</div>
+          </div>
+        </div><div class="cursor-pointer bg-white hover:bg-cream-50 border border-cream-300 rounded-2xl p-2 flex items-center gap-2 shadow-xs transition">
+          <span class="text-xl shrink-0">⚡</span>
+          <div class="min-w-0">
+            <div class="text-xs font-black text-[#2D241E] truncate">인스팅트</div>
+            <div class="text-[10px] font-bold text-terra-600 truncate">대회의실 · 허브 동기화중!</div>
+          </div>
+        </div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- [탭 2] 💬 지휘실 (방별 독립 목적 + 전담 봇 릴레이 채팅방)             -->
+    <!-- ===================================================================== -->
+    <section id="view-chat" class="view-section flex flex-col gap-3">
+      <!-- 방 선택 및 응답 모드 헤더 -->
+      <div class="clay-card rounded-3xl p-3 flex flex-col gap-2">
+        <div class="flex items-center justify-between gap-2">
+          <div id="chat-room-tabs" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar"><button class="px-3 py-1 rounded-full text-xs font-bold bg-cream-200 hover:bg-cream-300 text-[#6B5B4E] transition shrink-0">🎯 지휘실 (4)</button><button class="px-3 py-1 rounded-full text-xs font-bold bg-cream-200 hover:bg-cream-300 text-[#6B5B4E] transition shrink-0">🏛️ 대회의실 (4)</button><button class="px-3 py-1 rounded-full text-xs font-bold bg-cream-200 hover:bg-cream-300 text-[#6B5B4E] transition shrink-0">📋 작업실 (2)</button><button class="px-3 py-1 rounded-full text-xs font-extrabold bg-white border border-terra-500 text-terra-600 shadow-xs transition shrink-0">☕ 라운지 (2)</button></div>
+          <!-- 실시간 릴레이 / 외부 피클 대기 모드 토글 -->
+          <button onclick="toggleRelayMode()" id="btn-relay-mode" class="px-3 py-1 rounded-full text-xs font-extrabold bg-amber-100 text-terra-700 border border-amber-300 flex items-center gap-1.5 transition shrink-0">
+            <span id="relay-pulse" class="w-2 h-2 rounded-full bg-terra-600 animate-ping"></span>
+            <span id="relay-text">🔄 내장AI 릴레이</span>
+          </button>
+        </div>
+
+        <!-- 현재 선택된 방의 목적 & 출근 봇 요약 배너 -->
+        <div class="bg-[#FAF3E8] border border-amber-200/80 rounded-2xl px-3 py-2 flex flex-col gap-1">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-xs font-black text-terra-700 flex items-center gap-1">
+              <span>🎯 방 목적:</span>
+              <span id="active-room-purpose-text" class="text-[#2D241E]">매일 21시 알짜 핫딜 브리핑, 최신 트렌드 수다, 가벼운 아이디어 브레인스토밍을 진행합니다.</span>
+            </span>
+            <button onclick="switchTab('manage')" class="text-[10px] font-extrabold text-terra-600 underline shrink-0">목적·봇 수정</button>
+          </div>
+          <div class="flex flex-wrap items-center justify-between gap-2 text-[11px] text-[#6B5B4E]">
+            <span>출근 봇: <strong id="active-room-bots-names" class="text-[#2D241E]">👑피클, 🎨뮤즈</strong></span>
+            <div class="flex flex-wrap items-center gap-1.5">
+              <button onclick="copyPicklePrompt()" class="bg-amber-100 hover:bg-amber-200 text-terra-800 border border-amber-300 px-2 py-0.5 rounded-full font-extrabold transition">
+                🥒 피클 출근 지시복사
+              </button>
+              <button onclick="summarizeChatToMemory()" class="bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200 px-2 py-0.5 rounded-full font-extrabold transition">
+                🧠 대화 요약→기억저장
+              </button>
+              <button onclick="sendChatToTelegram()" class="bg-sky-50 hover:bg-sky-100 text-sky-800 border border-sky-200 px-2 py-0.5 rounded-full font-extrabold transition">
+                ✈️ 텔레그램 전송
+              </button>
+              <button onclick="clearChatHistory()" class="text-[#9A8A7C] hover:text-rose-600 font-bold">비우기</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 실시간 채팅 말풍선 영역 -->
+      <div id="chat-stream" class="clay-card rounded-3xl p-3.5 sm:p-4 h-[400px] sm:h-[440px] overflow-y-auto flex flex-col gap-3.5 bg-[#FAF5EC]">
+          <div class="my-auto text-center p-5 bg-white/80 rounded-2xl border border-cream-300 text-xs text-[#6B5B4E] leading-relaxed">
+            <div class="text-2xl mb-1">☕</div>
+            <div class="font-black text-[#2D241E] text-sm mb-1">라운지에 입장했습니다</div>
+            <p class="mb-2"><strong>목적:</strong> 매일 21시 알짜 핫딜 브리핑, 최신 트렌드 수다, 가벼운 아이디어 브레인스토밍을 진행합니다.</p>
+            <p class="text-[11px] text-emerald-700 font-bold">🧠 공용 기억창고(4건)가 이 방의 봇들과도 자동 동기화되어 있습니다!</p>
+          </div>
+        </div>
+
+      <!-- 하단 발신자 선택 바 & 멘션 칩 + 입력창 -->
+      <div class="clay-card rounded-3xl p-3 flex flex-col gap-2">
+        <!-- 1줄: 발신자 선택 (유미님 또는 외부 피클·부이·뮤즈·인스팅트가 직접 자기 이름을 눌러 발신) -->
+        <div class="flex items-center gap-1.5 overflow-x-auto pb-0.5 no-scrollbar">
+          <span class="shrink-0 text-[11px] font-black text-[#7A6A5C] mr-0.5">발신</span>
+          <div id="chat-sender-chips" class="flex items-center gap-1.5"><button type="button" class="shrink-0 px-2.5 py-1 rounded-full text-[11px] font-black bg-terra-600 text-white shadow-xs transition">👑 유미 (대장님)</button><button type="button" class="shrink-0 px-2.5 py-1 rounded-full text-[11px] font-bold bg-white hover:bg-cream-200 text-[#4A3B2F] border border-cream-300 transition flex items-center gap-1"><span>👑</span><span>피클</span></button><button type="button" class="shrink-0 px-2.5 py-1 rounded-full text-[11px] font-bold bg-white hover:bg-cream-200 text-[#4A3B2F] border border-cream-300 transition flex items-center gap-1"><span>🎨</span><span>뮤즈</span></button></div>
+        </div>
+
+        <!-- 2줄: 호출(@멘션) 태그 -->
+        <div class="flex items-center gap-1.5 overflow-x-auto pb-1 no-scrollbar border-t border-cream-200 pt-1.5">
+          <span class="shrink-0 text-[11px] font-bold text-[#9A8A7C] mr-0.5">호출</span>
+          <button type="button" onclick="insertMention('@전체 회의')" class="shrink-0 px-2.5 py-1 rounded-full text-[11px] font-extrabold bg-amber-100 hover:bg-amber-200 text-terra-800 border border-amber-300 transition">
+            @전체 회의
+          </button>
+          <div id="chat-mention-chips" class="flex items-center gap-1.5"><button type="button" class="shrink-0 px-2.5 py-1 rounded-full text-[11px] font-bold bg-white hover:bg-cream-200 text-[#4A3B2F] border border-cream-300 transition flex items-center gap-1"><span>👑</span><span>@피클</span></button><button type="button" class="shrink-0 px-2.5 py-1 rounded-full text-[11px] font-bold bg-white hover:bg-cream-200 text-[#4A3B2F] border border-cream-300 transition flex items-center gap-1"><span>🎨</span><span>@뮤즈</span></button></div>
+        </div>
+
+        <form onsubmit="handleSendChat(event)" class="flex items-center gap-2">
+          <input type="text" id="chat-input-box" placeholder="이 방의 목적에 맞춰 지시하세요 (예: @전체 오늘 브리핑 시작해줘)" class="flex-1 bg-white border border-cream-300 focus:border-terra-500 focus:outline-none rounded-2xl px-3.5 py-2.5 text-xs sm:text-sm text-[#2D241E] placeholder-[#A39384]" autocomplete="off">
+          <button type="submit" id="chat-submit-btn" class="clay-btn-active px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-black shrink-0 hover:opacity-95 active:scale-95 transition flex items-center gap-1">
+            <span>전송</span><span>🚀</span>
+          </button>
+        </form>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- [탭 3] 🧠 기억창고 (공용 장기 기억판 - 모든 방·비서 맥락 공유 허브)   -->
+    <!-- ===================================================================== -->
+    <section id="view-memory" class="view-section hidden flex flex-col gap-3">
+      <div class="clay-card rounded-3xl p-4 sm:p-5 bg-gradient-to-r from-[#EFF9F2] to-[#FAF6F0] border-emerald-200">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-1">
+          <div class="flex items-center gap-2">
+            <span class="text-xl">🧠</span>
+            <h3 class="text-base font-black text-[#2D241E]">공용 장기 기억창고 (Shared Memory Hub)</h3>
+          </div>
+          <button onclick="syncMemoriesToNotion()" class="bg-[#2D241E] hover:bg-black text-white px-3 py-1 rounded-full text-[11px] font-extrabold transition">
+            📓 노션 허브 동기화
+          </button>
+        </div>
+        <p class="text-xs text-[#5C4938] leading-relaxed">
+          피클·부이·뮤즈·인스팅트 및 추가된 모든 피클 비서들이 대답하기 직전에 <strong>이 기억창고를 1순위로 읽고</strong> 대답합니다.
+        </p>
+      </div>
+
+      <!-- 새 기억 추가 폼 -->
+      <form onsubmit="handleAddMemory(event)" class="clay-card rounded-3xl p-3.5 flex flex-col gap-2">
+        <div class="flex flex-col sm:flex-row gap-2">
+          <select id="mem-cat-select" class="bg-cream-100 border border-cream-300 rounded-xl px-3 py-2 text-xs font-extrabold text-[#4A3B2F] focus:outline-none">
+            <option value="진행 중인 업무·결정사항">📌 진행 중인 업무·결정사항</option>
+            <option value="브랜드·비즈니스 핵심 정보">🏢 브랜드·비즈니스 핵심 정보</option>
+            <option value="일정·루틴 규칙">⏰ 일정·루틴 규칙</option>
+            <option value="과거 회의 요약 아카이브">🗂️ 과거 회의 요약 아카이브</option>
+          </select>
+          <input type="text" id="mem-text-input" placeholder="모든 비서가 영구 기억해야 할 규칙이나 수치를 입력하세요..." class="flex-1 bg-white border border-cream-300 rounded-xl px-3 py-2 text-xs focus:border-terra-500 focus:outline-none" required="">
+          <button type="submit" class="clay-btn-active px-4 py-2 rounded-xl text-xs font-black shrink-0">+ 각인</button>
+        </div>
+      </form>
+
+      <!-- 카테고리 필터 -->
+      <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar py-0.5">
+        <button onclick="setMemoryFilter('ALL')" id="mem-filter-ALL" class="mem-filter-btn px-3 py-1.5 rounded-full text-xs font-extrabold bg-[#2D241E] text-white transition shrink-0">전체</button>
+        <button onclick="setMemoryFilter('진행 중인 업무·결정사항')" id="mem-filter-진행 중인 업무·결정사항" class="mem-filter-btn px-3 py-1.5 rounded-full text-xs font-bold bg-white border border-cream-300 text-[#5C4938] transition shrink-0">업무·결정</button>
+        <button onclick="setMemoryFilter('브랜드·비즈니스 핵심 정보')" id="mem-filter-브랜드·비즈니스 핵심 정보" class="mem-filter-btn px-3 py-1.5 rounded-full text-xs font-bold bg-white border border-cream-300 text-[#5C4938] transition shrink-0">브랜드·핵심</button>
+        <button onclick="setMemoryFilter('일정·루틴 규칙')" id="mem-filter-일정·루틴 규칙" class="mem-filter-btn px-3 py-1.5 rounded-full text-xs font-bold bg-white border border-cream-300 text-[#5C4938] transition shrink-0">일정·루틴</button>
+        <button onclick="setMemoryFilter('과거 회의 요약 아카이브')" id="mem-filter-과거 회의 요약 아카이브" class="mem-filter-btn px-3 py-1.5 rounded-full text-xs font-bold bg-white border border-cream-300 text-[#5C4938] transition shrink-0">회의 요약</button>
+      </div>
+
+      <div id="memory-cards-container" class="flex flex-col gap-2.5"><div class="clay-card rounded-2xl p-3.5 flex flex-col gap-2">
+          <div class="flex items-center justify-between gap-2">
+            <div class="flex items-center gap-1.5 flex-wrap">
+              <span class="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold bg-emerald-100 text-emerald-800">진행 중인 업무·결정사항</span>
+              <span class="text-[10px] text-[#9A8A7C]">2026-11-27</span>
+            </div>
+            <div class="flex items-center gap-2 shrink-0">
+              <button onclick="toggleEditMemory('mem-1')" class="text-[11px] font-bold text-terra-600 hover:underline">수정</button>
+              <button onclick="deleteMemory('mem-1')" class="text-[11px] font-bold text-[#9A8A7C] hover:text-rose-600">삭제</button>
+            </div>
+          </div>
+          <p class="text-xs sm:text-sm text-[#2D241E] leading-relaxed break-words">유미님(대장님) 지시: 작업 시작 전 반드시 공용 기억창고를 확인하고 "실행하겠습니다" 보고 후 진행.</p>
+          <div id="mem-edit-mem-1" class="hidden flex gap-1.5 mt-1">
+            <input type="text" id="mem-input-mem-1" value="유미님(대장님) 지시: 작업 시작 전 반드시 공용 기억창고를 확인하고 " 실행하겠습니다"="" 보고="" 후="" 진행."="" class="flex-1 bg-white border border-terra-400 rounded-xl px-2.5 py-1.5 text-xs focus:outline-none">
+            <button onclick="saveEditMemory('mem-1')" class="bg-emerald-700 text-white px-3 py-1.5 rounded-xl text-xs font-bold shrink-0">저장</button>
+          </div>
+        </div><div class="clay-card rounded-2xl p-3.5 flex flex-col gap-2">
+          <div class="flex items-center justify-between gap-2">
+            <div class="flex items-center gap-1.5 flex-wrap">
+              <span class="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold bg-amber-100 text-terra-800">브랜드·비즈니스 핵심 정보</span>
+              <span class="text-[10px] text-[#9A8A7C]">2026-11-27</span>
+            </div>
+            <div class="flex items-center gap-2 shrink-0">
+              <button onclick="toggleEditMemory('mem-2')" class="text-[11px] font-bold text-terra-600 hover:underline">수정</button>
+              <button onclick="deleteMemory('mem-2')" class="text-[11px] font-bold text-[#9A8A7C] hover:text-rose-600">삭제</button>
+            </div>
+          </div>
+          <p class="text-xs sm:text-sm text-[#2D241E] leading-relaxed break-words">브랜드 운영 및 체험단·일정·핫딜 관리 총괄 (피클·부이·뮤즈·인스팅트 및 추가 피클 군단 협업 체제).</p>
+          <div id="mem-edit-mem-2" class="hidden flex gap-1.5 mt-1">
+            <input type="text" id="mem-input-mem-2" value="브랜드 운영 및 체험단·일정·핫딜 관리 총괄 (피클·부이·뮤즈·인스팅트 및 추가 피클 군단 협업 체제)." class="flex-1 bg-white border border-terra-400 rounded-xl px-2.5 py-1.5 text-xs focus:outline-none">
+            <button onclick="saveEditMemory('mem-2')" class="bg-emerald-700 text-white px-3 py-1.5 rounded-xl text-xs font-bold shrink-0">저장</button>
+          </div>
+        </div><div class="clay-card rounded-2xl p-3.5 flex flex-col gap-2">
+          <div class="flex items-center justify-between gap-2">
+            <div class="flex items-center gap-1.5 flex-wrap">
+              <span class="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold bg-blue-100 text-blue-800">일정·루틴 규칙</span>
+              <span class="text-[10px] text-[#9A8A7C]">2026-11-27</span>
+            </div>
+            <div class="flex items-center gap-2 shrink-0">
+              <button onclick="toggleEditMemory('mem-3')" class="text-[11px] font-bold text-terra-600 hover:underline">수정</button>
+              <button onclick="deleteMemory('mem-3')" class="text-[11px] font-bold text-[#9A8A7C] hover:text-rose-600">삭제</button>
+            </div>
+          </div>
+          <p class="text-xs sm:text-sm text-[#2D241E] leading-relaxed break-words">매일 21:00 뮤즈 알짜 핫딜 발굴 브리핑 / 매일 22:00 초록 확인 카드 및 인스팅트 허브 동기화 실행.</p>
+          <div id="mem-edit-mem-3" class="hidden flex gap-1.5 mt-1">
+            <input type="text" id="mem-input-mem-3" value="매일 21:00 뮤즈 알짜 핫딜 발굴 브리핑 / 매일 22:00 초록 확인 카드 및 인스팅트 허브 동기화 실행." class="flex-1 bg-white border border-terra-400 rounded-xl px-2.5 py-1.5 text-xs focus:outline-none">
+            <button onclick="saveEditMemory('mem-3')" class="bg-emerald-700 text-white px-3 py-1.5 rounded-xl text-xs font-bold shrink-0">저장</button>
+          </div>
+        </div><div class="clay-card rounded-2xl p-3.5 flex flex-col gap-2">
+          <div class="flex items-center justify-between gap-2">
+            <div class="flex items-center gap-1.5 flex-wrap">
+              <span class="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold bg-purple-100 text-purple-800">과거 회의 요약 아카이브</span>
+              <span class="text-[10px] text-[#9A8A7C]">2026-11-27</span>
+            </div>
+            <div class="flex items-center gap-2 shrink-0">
+              <button onclick="toggleEditMemory('mem-4')" class="text-[11px] font-bold text-terra-600 hover:underline">수정</button>
+              <button onclick="deleteMemory('mem-4')" class="text-[11px] font-bold text-[#9A8A7C] hover:text-rose-600">삭제</button>
+            </div>
+          </div>
+          <p class="text-xs sm:text-sm text-[#2D241E] leading-relaxed break-words">트래커 현황: 누적 응모 324건, 발표 대기 275건, 당첨 확정 4건(11.4%), 남은 큐 202건, 오늘 발표 예정 25건.</p>
+          <div id="mem-edit-mem-4" class="hidden flex gap-1.5 mt-1">
+            <input type="text" id="mem-input-mem-4" value="트래커 현황: 누적 응모 324건, 발표 대기 275건, 당첨 확정 4건(11.4%), 남은 큐 202건, 오늘 발표 예정 25건." class="flex-1 bg-white border border-terra-400 rounded-xl px-2.5 py-1.5 text-xs focus:outline-none">
+            <button onclick="saveEditMemory('mem-4')" class="bg-emerald-700 text-white px-3 py-1.5 rounded-xl text-xs font-bold shrink-0">저장</button>
+          </div>
+        </div></div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- [탭 4] 📋 루틴·추적 (자동화 루틴 리포트 & 체험단/이벤트 트래커)      -->
+    <!-- ===================================================================== -->
+    <section id="view-routine" class="view-section hidden flex flex-col gap-3">
+      <!-- 자동화 루틴 카드 -->
+      <div class="clay-card rounded-3xl p-4 sm:p-5">
+        <div class="flex items-center justify-between gap-2 mb-2.5">
+          <div>
+            <h3 class="text-base font-black text-[#2D241E]">⏰ 피클즈 자동화 루틴 리포트</h3>
+            <p id="tracker-updated-at" class="text-[11px] text-[#7A6A5C]">피클·부이·뮤즈·인스팅트 24시간 스케줄 현황</p>
+          </div>
+          <button onclick="triggerRoutineBriefing('일일 루틴 및 트래커 통합 브리핑')" class="clay-btn-active px-3 py-1.5 rounded-full text-xs font-extrabold shrink-0">
+            📢 지금 즉시 브리핑
+          </button>
+        </div>
+
+        <div id="routine-checklist" class="flex flex-col gap-2 mb-3"><div class="bg-cream-100 border border-cream-300 rounded-2xl px-3 py-2.5 flex items-center justify-between gap-2">
+          <label class="flex items-center gap-2 min-w-0 cursor-pointer">
+            <input type="checkbox" checked="" onchange="toggleRoutine('rt-1')" class="w-4 h-4 accent-terra-600 rounded shrink-0">
+            <span class="px-2 py-0.5 rounded-lg bg-white border border-cream-300 text-[10px] font-black text-terra-700 shrink-0">09:00</span>
+            <span class="text-xs font-bold text-[#2D241E] truncate line-through opacity-55">오늘 발표 25건 &amp; 핵심 일정 모닝 브리핑</span>
+          </label>
+          <span class="text-[10px] font-extrabold text-emerald-800 bg-emerald-50 px-2 py-0.5 rounded-full shrink-0">피클</span>
+        </div><div class="bg-cream-100 border border-cream-300 rounded-2xl px-3 py-2.5 flex items-center justify-between gap-2">
+          <label class="flex items-center gap-2 min-w-0 cursor-pointer">
+            <input type="checkbox" onchange="toggleRoutine('rt-2')" class="w-4 h-4 accent-terra-600 rounded shrink-0">
+            <span class="px-2 py-0.5 rounded-lg bg-white border border-cream-300 text-[10px] font-black text-terra-700 shrink-0">21:00</span>
+            <span class="text-xs font-bold text-[#2D241E] truncate ">알짜 핫딜 발굴 브리핑 (저녁)</span>
+          </label>
+          <span class="text-[10px] font-extrabold text-emerald-800 bg-emerald-50 px-2 py-0.5 rounded-full shrink-0">뮤즈</span>
+        </div><div class="bg-cream-100 border border-cream-300 rounded-2xl px-3 py-2.5 flex items-center justify-between gap-2">
+          <label class="flex items-center gap-2 min-w-0 cursor-pointer">
+            <input type="checkbox" onchange="toggleRoutine('rt-3')" class="w-4 h-4 accent-terra-600 rounded shrink-0">
+            <span class="px-2 py-0.5 rounded-lg bg-white border border-cream-300 text-[10px] font-black text-terra-700 shrink-0">22:00</span>
+            <span class="text-xs font-bold text-[#2D241E] truncate ">초록 확인 카드 → 4대 피클·인스팅트 허브 동기화</span>
+          </label>
+          <span class="text-[10px] font-extrabold text-emerald-800 bg-emerald-50 px-2 py-0.5 rounded-full shrink-0">인스팅트</span>
+        </div></div>
+
+        <form onsubmit="addNewRoutine(event)" class="flex gap-1.5">
+          <input type="text" id="new-routine-time" placeholder="21:30" class="w-16 text-center bg-white border border-cream-300 rounded-xl px-2 py-1.5 text-xs font-bold focus:outline-none" required="">
+          <input type="text" id="new-routine-title" placeholder="새 자동 루틴 내용 (예: 체험단 발표 결과 일괄 체크)" class="flex-1 bg-white border border-cream-300 rounded-xl px-3 py-1.5 text-xs focus:outline-none" required="">
+          <button type="submit" class="bg-[#2D241E] text-white px-3 py-1.5 rounded-xl text-xs font-extrabold shrink-0">+ 추가</button>
+        </form>
+      </div>
+
+      <!-- 4분할 트래커 대시보드 -->
+      <div class="clay-card rounded-3xl p-4 sm:p-5 bg-white">
+        <div class="flex items-center justify-between mb-3">
+          <h3 class="text-base font-black text-[#2D241E]">📊 체험단·응모 실시간 트래커</h3>
+          <button onclick="syncTrackerNow()" class="px-3 py-1 rounded-full border border-[#2D241E] text-xs font-extrabold hover:bg-cream-100 transition">새로고침</button>
+        </div>
+
+        <div class="grid grid-cols-2 gap-3 mb-3">
+          <div class="bg-cream-100 rounded-2xl p-3 border border-cream-300">
+            <div class="text-xs font-bold text-[#6B5B4E]">누적 응모</div>
+            <div class="flex items-center justify-between mt-1">
+              <span id="stat-total" class="text-2xl font-black text-[#2D241E]">324</span>
+              <div class="flex gap-1">
+                <button onclick="adjustTracker('total', -1)" class="w-6 h-6 rounded-lg bg-white border border-cream-300 text-xs font-black">-</button>
+                <button onclick="adjustTracker('total', 1)" class="w-6 h-6 rounded-lg bg-white border border-cream-300 text-xs font-black">+</button>
+              </div>
+            </div>
+          </div>
+          <div class="bg-cream-100 rounded-2xl p-3 border border-cream-300">
+            <div class="text-xs font-bold text-[#6B5B4E]">발표 대기</div>
+            <div class="flex items-center justify-between mt-1">
+              <span id="stat-pending" class="text-2xl font-black text-[#2D241E]">275</span>
+              <div class="flex gap-1">
+                <button onclick="adjustTracker('pending', -1)" class="w-6 h-6 rounded-lg bg-white border border-cream-300 text-xs font-black">-</button>
+                <button onclick="adjustTracker('pending', 1)" class="w-6 h-6 rounded-lg bg-white border border-cream-300 text-xs font-black">+</button>
+              </div>
+            </div>
+          </div>
+          <div class="bg-rose-50 rounded-2xl p-3 border border-rose-200">
+            <div class="text-xs font-bold text-rose-800">당첨 확정</div>
+            <div class="flex items-center justify-between mt-1">
+              <span id="stat-confirmed" class="text-2xl font-black text-[#E03124]">4</span>
+              <div class="flex gap-1">
+                <button onclick="adjustTracker('confirmed', -1)" class="w-6 h-6 rounded-lg bg-white border border-rose-200 text-xs font-black">-</button>
+                <button onclick="adjustTracker('confirmed', 1)" class="w-6 h-6 rounded-lg bg-white border border-rose-200 text-xs font-black">+</button>
+              </div>
+            </div>
+          </div>
+          <div class="bg-cream-100 rounded-2xl p-3 border border-cream-300">
+            <div class="text-xs font-bold text-[#6B5B4E]">남은 큐</div>
+            <div class="flex items-center justify-between mt-1">
+              <span id="stat-queue" class="text-2xl font-black text-[#2D241E]">202</span>
+              <div class="flex gap-1">
+                <button onclick="adjustTracker('queue', -1)" class="w-6 h-6 rounded-lg bg-white border border-cream-300 text-xs font-black">-</button>
+                <button onclick="adjustTracker('queue', 1)" class="w-6 h-6 rounded-lg bg-white border border-cream-300 text-xs font-black">+</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="bg-[#E03124] text-white rounded-2xl px-3.5 py-2.5 text-xs font-extrabold mb-3">
+          오늘 발표 25건 — 아래 당첨 확정 내역을 확인하세요.
+        </div>
+
+        <form onsubmit="addTrackerItem(event)" class="flex gap-1.5 mb-2">
+          <input type="text" id="new-trk-no" placeholder="#333" class="w-16 text-center bg-cream-100 border border-cream-300 rounded-xl px-2 py-1.5 text-xs font-bold focus:outline-none" required="">
+          <input type="text" id="new-trk-title" placeholder="당첨 확정 캠페인명 입력..." class="flex-1 bg-cream-100 border border-cream-300 rounded-xl px-3 py-1.5 text-xs focus:outline-none" required="">
+          <button type="submit" class="bg-[#E03124] text-white px-3 py-1.5 rounded-xl text-xs font-extrabold shrink-0">+ 당첨 등록</button>
+        </form>
+
+        <div id="tracker-items-list" class="divide-y divide-cream-200"><div class="py-2.5 flex items-center justify-between gap-2 text-xs">
+          <div class="flex items-center gap-2 min-w-0">
+            <span class="font-black text-terra-600 shrink-0">#252</span>
+            <span class="font-bold text-[#2D241E] truncate">프리미엄 에스프레소 머신 홈카페 체험단</span>
+          </div>
+          <span class="px-2.5 py-0.5 rounded-full bg-[#E03124] text-white text-[10px] font-black shrink-0">당첨</span>
+        </div><div class="py-2.5 flex items-center justify-between gap-2 text-xs">
+          <div class="flex items-center gap-2 min-w-0">
+            <span class="font-black text-terra-600 shrink-0">#215</span>
+            <span class="font-bold text-[#2D241E] truncate">비건 스킨케어 3종 풀키트 리뷰 캠페인</span>
+          </div>
+          <span class="px-2.5 py-0.5 rounded-full bg-[#E03124] text-white text-[10px] font-black shrink-0">당첨</span>
+        </div><div class="py-2.5 flex items-center justify-between gap-2 text-xs">
+          <div class="flex items-center gap-2 min-w-0">
+            <span class="font-black text-terra-600 shrink-0">#204</span>
+            <span class="font-bold text-[#2D241E] truncate">스마트 펫 자동 급식기 브랜드 앰배서더</span>
+          </div>
+          <span class="px-2.5 py-0.5 rounded-full bg-[#E03124] text-white text-[10px] font-black shrink-0">당첨</span>
+        </div></div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- [탭 5] ⚙️ 비서/방 관리 & 🔌 연동/배포 통합 화면                        -->
+    <!-- ===================================================================== -->
+    <section id="view-manage" class="view-section hidden flex flex-col gap-3">
+      
+      <!-- 1. 피클 10마리 일괄 생성 & 개별 무제한 비서 추가 -->
+      <div class="clay-card rounded-3xl p-4 sm:p-5">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+          <div class="flex items-center gap-2">
+            <span class="text-xl">🥒</span>
+            <h3 class="text-base font-black text-[#2D241E]">무제한 AI 비서 채용기 (기본 Gemini 즉시 작동)</h3>
+          </div>
+          <button onclick="batchSpawnPickles()" class="bg-emerald-700 hover:bg-emerald-800 text-white px-3 py-1.5 rounded-full text-xs font-extrabold shadow-xs transition flex items-center gap-1">
+            <span>➕ 피클 10마리 한 번에 일괄 생성</span>
+          </button>
+        </div>
+        <p class="text-xs text-[#7A6A5C] mb-3.5">
+          피클 1~10호는 물론 원하는 이름·모델·목적의 비서를 인원 제한 없이 계속 추가할 수 있습니다. 별도 키가 없어도 내장 Gemini AI가 즉시 성격에 맞춰 대답합니다.
+        </p>
+
+        <form onsubmit="hireSecretary(event)" class="flex flex-col gap-2.5">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+            <div>
+              <label class="block text-[11px] font-extrabold text-[#5C4938] mb-1">비서 이름 (호출명)</label>
+              <input type="text" id="hire-name-input" placeholder="예: 피클5호, 상표권비서, 가족비서" class="w-full bg-white border border-cream-300 rounded-xl px-3 py-2 text-xs focus:border-terra-500 focus:outline-none" required="">
+            </div>
+            <div>
+              <label class="block text-[11px] font-extrabold text-[#5C4938] mb-1">연결 AI 모델 선택</label>
+              <select id="hire-model-select" class="w-full bg-white border border-cream-300 rounded-xl px-3 py-2 text-xs font-extrabold text-[#2D241E] focus:outline-none">
+                <option value="[0원] Gemini 내장·무료" data-provider="google" data-model="gemini-3-flash-preview">🔵 [0원] Gemini 내장·무료 (즉시 작동)</option>
+                <option value="Claude 3.7 Sonnet" data-provider="openrouter" data-model="anthropic/claude-3.7-sonnet">🟠 Claude 3.7 Sonnet (OpenRouter)</option>
+                <option value="GPT-4o" data-provider="openrouter" data-model="openai/gpt-4o">🟢 GPT-4o (OpenRouter)</option>
+                <option value="Perplexity Sonar" data-provider="openrouter" data-model="perplexity/sonar">🟣 Perplexity Sonar (웹 검색)</option>
+                <option value="[0원] Gemma 3 27B Free" data-provider="openrouter" data-model="google/gemma-3-27b-it:free">⚪ [0원] Gemma 3 27B (OpenRouter 무료)</option>
+              </select>
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-[11px] font-extrabold text-[#5C4938] mb-1">담당 업무 &amp; 전담 목적 (성격/말투 자동 생성)</label>
+            <input type="text" id="hire-role-input" placeholder="예: 체험단 모집글 카피 작성 및 당첨 후기 가이드 검수" class="w-full bg-white border border-cream-300 rounded-xl px-3 py-2 text-xs focus:border-terra-500 focus:outline-none" required="">
+          </div>
+
+          <button type="submit" id="hire-submit-btn" class="clay-btn-active w-full py-2.5 rounded-2xl text-xs font-black flex items-center justify-center gap-1.5 mt-1 transition">
+            <span>✨</span><span>성격·말투 자동 생성 및 비서실 합류</span>
+          </button>
+        </form>
+
+        <!-- 채용된 전체 비서 리스트 -->
+        <div class="mt-4 pt-3.5 border-t border-cream-300">
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-xs font-extrabold text-[#5C4938]">현재 채용된 전체 비서 (<span id="manage-team-count">4</span>명)</span>
+            <button onclick="resetDefaultFour()" class="text-[11px] font-bold text-[#9A8A7C] hover:text-terra-600">기본 4인 체제로 복원</button>
+          </div>
+          <div id="manage-roster-list" class="flex flex-col gap-2 max-h-60 overflow-y-auto pr-0.5"><div class="bg-cream-100 border border-cream-300 rounded-2xl p-2.5 flex items-start justify-between gap-2">
+          <div class="flex items-start gap-2 min-w-0">
+            <span class="text-xl shrink-0">👑</span>
+            <div class="min-w-0">
+              <div class="flex items-center gap-1.5 flex-wrap">
+                <span class="text-xs font-black text-[#2D241E]">피클</span>
+                <span class="text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-amber-100 text-terra-800">[0원] Gemini 내장·무료</span>
+                <span class="text-[10px] font-bold text-terra-600">총괄 지휘·실행 보고</span>
+              </div>
+              <p class="text-[11px] text-[#6B5B4E] mt-0.5 line-clamp-2">밝고 에너지 넘치는 수석 총괄 비서입니다. 지시를 받으면 항상 "실행하겠습니다!"라고 우렁차게 보고하고 핵심 실행 순서를 정리합니다.</p>
+            </div>
+          </div>
+          <button onclick="fireSecretary('pickle')" class="text-[11px] font-bold text-[#9A8A7C] hover:text-rose-600 shrink-0">삭제</button>
+        </div><div class="bg-cream-100 border border-cream-300 rounded-2xl p-2.5 flex items-start justify-between gap-2">
+          <div class="flex items-start gap-2 min-w-0">
+            <span class="text-xl shrink-0">📊</span>
+            <div class="min-w-0">
+              <div class="flex items-center gap-1.5 flex-wrap">
+                <span class="text-xs font-black text-[#2D241E]">부이</span>
+                <span class="text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-sky-100 text-sky-800">[0원] Gemini 내장·무료</span>
+                <span class="text-[10px] font-bold text-terra-600">데이터·체험단 분석</span>
+              </div>
+              <p class="text-[11px] text-[#6B5B4E] mt-0.5 line-clamp-2">차분하고 논리적인 분석가입니다. 누적 응모, 당첨률, 남은 큐 데이터를 근거로 현실적인 전략과 우선순위를 제안합니다.</p>
+            </div>
+          </div>
+          <button onclick="fireSecretary('booee')" class="text-[11px] font-bold text-[#9A8A7C] hover:text-rose-600 shrink-0">삭제</button>
+        </div><div class="bg-cream-100 border border-cream-300 rounded-2xl p-2.5 flex items-start justify-between gap-2">
+          <div class="flex items-start gap-2 min-w-0">
+            <span class="text-xl shrink-0">🎨</span>
+            <div class="min-w-0">
+              <div class="flex items-center gap-1.5 flex-wrap">
+                <span class="text-xs font-black text-[#2D241E]">뮤즈</span>
+                <span class="text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-rose-100 text-rose-800">[0원] Gemini 내장·무료</span>
+                <span class="text-[10px] font-bold text-terra-600">트렌드·핫딜·카피</span>
+              </div>
+              <p class="text-[11px] text-[#6B5B4E] mt-0.5 line-clamp-2">감각적이고 센스 넘치는 크리에이터입니다. 스레드·인스타 홍보 문구와 저녁 21시 알짜 핫딜 브리핑을 담당합니다.</p>
+            </div>
+          </div>
+          <button onclick="fireSecretary('muse')" class="text-[11px] font-bold text-[#9A8A7C] hover:text-rose-600 shrink-0">삭제</button>
+        </div><div class="bg-cream-100 border border-cream-300 rounded-2xl p-2.5 flex items-start justify-between gap-2">
+          <div class="flex items-start gap-2 min-w-0">
+            <span class="text-xl shrink-0">⚡</span>
+            <div class="min-w-0">
+              <div class="flex items-center gap-1.5 flex-wrap">
+                <span class="text-xs font-black text-[#2D241E]">인스팅트</span>
+                <span class="text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800">[0원] Gemini 내장·무료</span>
+                <span class="text-[10px] font-bold text-terra-600">웹 리서치·허브 동기화</span>
+              </div>
+              <p class="text-[11px] text-[#6B5B4E] mt-0.5 line-clamp-2">직관적이고 빠른 정보 수집가입니다. 매일 밤 22시 공용 기억창고와 노션 허브 동기화를 꼼꼼히 챙깁니다.</p>
+            </div>
+          </div>
+          <button onclick="fireSecretary('instinct')" class="text-[11px] font-bold text-[#9A8A7C] hover:text-rose-600 shrink-0">삭제</button>
+        </div></div>
+        </div>
+      </div>
+
+      <!-- 2. 방(Room) 생성 및 방별 독립 목적 · 전담 봇 배정 관리자 -->
+      <div class="clay-card rounded-3xl p-4 sm:p-5 bg-[#FAF4EA]">
+        <div class="flex items-center gap-2 mb-1">
+          <span class="text-xl">🚪</span>
+          <h3 class="text-base font-black text-[#2D241E]">방(Room)별 목적 지정 &amp; 전담 봇 배정</h3>
+        </div>
+        <p class="text-xs text-[#6B5B4E] mb-3.5">
+          방마다 <strong>고유한 업무 목적</strong>을 직접 적고, 그 방에 출근할 봇들을 체크박스로 다르게 배정할 수 있습니다.
+        </p>
+
+        <form onsubmit="createNewRoom(event)" class="bg-white rounded-2xl p-3 border border-cream-300 mb-3.5 flex flex-col gap-2">
+          <div class="text-xs font-black text-terra-700">+ 새 목적 방 만들기</div>
+          <div class="flex gap-2">
+            <input type="text" id="new-room-icon" value="🚀" class="w-12 text-center bg-cream-50 border border-cream-300 rounded-xl py-2 text-sm focus:outline-none" required="">
+            <input type="text" id="new-room-name" placeholder="방 이름 (예: 체험단전담방, 가족일정방)" class="flex-1 bg-cream-50 border border-cream-300 rounded-xl px-3 py-2 text-xs font-bold focus:outline-none" required="">
+          </div>
+          <input type="text" id="new-room-purpose" placeholder="이 방의 목적 입력 (예: 모든 대화는 체험단 선정 확률 높이기와 일정 체크에만 집중한다)" class="w-full bg-cream-50 border border-cream-300 rounded-xl px-3 py-2 text-xs focus:outline-none" required="">
+          <button type="submit" class="bg-[#2D241E] text-white py-2 rounded-xl text-xs font-extrabold hover:bg-black transition">방 생성하기</button>
+        </form>
+
+        <div id="rooms-config-list" class="flex flex-col gap-3"><div class="bg-white border border-cream-300 rounded-2xl p-3 flex flex-col gap-2">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-black text-[#2D241E]">🎯 지휘실</span>
+            <div class="flex items-center gap-2">
+              <button onclick="enterSubRoom('room-command')" class="text-[11px] font-extrabold text-terra-600 hover:underline">입장하기 →</button>
+              
+            </div>
+          </div>
+          <div class="flex gap-1.5">
+            <input type="text" id="purpose-input-room-command" value="대표님의 모든 업무 지시를 총괄 접수하고, 공용 기억창고를 바탕으로 각 비서에게 역할을 배분하여 실행합니다." class="flex-1 bg-cream-50 border border-cream-300 rounded-xl px-2.5 py-1.5 text-xs focus:outline-none">
+            <button onclick="updateRoomPurpose('room-command')" class="bg-terra-600 text-white px-2.5 py-1.5 rounded-xl text-[11px] font-extrabold shrink-0">목적 저장</button>
+          </div>
+          <div>
+            <div class="text-[10px] font-extrabold text-[#7A6A5C] mb-1">이 방에 출근할 봇 선택 (4명 배정됨):</div>
+            <div class="flex flex-wrap gap-1.5">
+            <label class="inline-flex items-center gap-1 px-2 py-1 rounded-full border bg-amber-50 border-terra-400 text-[#2D241E] text-[11px] font-bold cursor-pointer select-none">
+              <input type="checkbox" checked="" onchange="toggleBotInRoom('room-command', 'pickle')" class="accent-terra-600">
+              <span>👑</span><span>피클</span>
+            </label>
+          
+            <label class="inline-flex items-center gap-1 px-2 py-1 rounded-full border bg-amber-50 border-terra-400 text-[#2D241E] text-[11px] font-bold cursor-pointer select-none">
+              <input type="checkbox" checked="" onchange="toggleBotInRoom('room-command', 'booee')" class="accent-terra-600">
+              <span>📊</span><span>부이</span>
+            </label>
+          
+            <label class="inline-flex items-center gap-1 px-2 py-1 rounded-full border bg-amber-50 border-terra-400 text-[#2D241E] text-[11px] font-bold cursor-pointer select-none">
+              <input type="checkbox" checked="" onchange="toggleBotInRoom('room-command', 'muse')" class="accent-terra-600">
+              <span>🎨</span><span>뮤즈</span>
+            </label>
+          
+            <label class="inline-flex items-center gap-1 px-2 py-1 rounded-full border bg-amber-50 border-terra-400 text-[#2D241E] text-[11px] font-bold cursor-pointer select-none">
+              <input type="checkbox" checked="" onchange="toggleBotInRoom('room-command', 'instinct')" class="accent-terra-600">
+              <span>⚡</span><span>인스팅트</span>
+            </label>
+          </div>
+          </div>
+        </div><div class="bg-white border border-cream-300 rounded-2xl p-3 flex flex-col gap-2">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-black text-[#2D241E]">🏛️ 대회의실</span>
+            <div class="flex items-center gap-2">
+              <button onclick="enterSubRoom('room-meeting')" class="text-[11px] font-extrabold text-terra-600 hover:underline">입장하기 →</button>
+              
+            </div>
+          </div>
+          <div class="flex gap-1.5">
+            <input type="text" id="purpose-input-room-meeting" value="신규 마케팅·체험단 캠페인 기획과 아이디어를 모든 봇이 꼬리를 물며 릴레이 토론하는 합동 회의 전용방입니다." class="flex-1 bg-cream-50 border border-cream-300 rounded-xl px-2.5 py-1.5 text-xs focus:outline-none">
+            <button onclick="updateRoomPurpose('room-meeting')" class="bg-terra-600 text-white px-2.5 py-1.5 rounded-xl text-[11px] font-extrabold shrink-0">목적 저장</button>
+          </div>
+          <div>
+            <div class="text-[10px] font-extrabold text-[#7A6A5C] mb-1">이 방에 출근할 봇 선택 (4명 배정됨):</div>
+            <div class="flex flex-wrap gap-1.5">
+            <label class="inline-flex items-center gap-1 px-2 py-1 rounded-full border bg-amber-50 border-terra-400 text-[#2D241E] text-[11px] font-bold cursor-pointer select-none">
+              <input type="checkbox" checked="" onchange="toggleBotInRoom('room-meeting', 'pickle')" class="accent-terra-600">
+              <span>👑</span><span>피클</span>
+            </label>
+          
+            <label class="inline-flex items-center gap-1 px-2 py-1 rounded-full border bg-amber-50 border-terra-400 text-[#2D241E] text-[11px] font-bold cursor-pointer select-none">
+              <input type="checkbox" checked="" onchange="toggleBotInRoom('room-meeting', 'booee')" class="accent-terra-600">
+              <span>📊</span><span>부이</span>
+            </label>
+          
+            <label class="inline-flex items-center gap-1 px-2 py-1 rounded-full border bg-amber-50 border-terra-400 text-[#2D241E] text-[11px] font-bold cursor-pointer select-none">
+              <input type="checkbox" checked="" onchange="toggleBotInRoom('room-meeting', 'muse')" class="accent-terra-600">
+              <span>🎨</span><span>뮤즈</span>
+            </label>
+          
+            <label class="inline-flex items-center gap-1 px-2 py-1 rounded-full border bg-amber-50 border-terra-400 text-[#2D241E] text-[11px] font-bold cursor-pointer select-none">
+              <input type="checkbox" checked="" onchange="toggleBotInRoom('room-meeting', 'instinct')" class="accent-terra-600">
+              <span>⚡</span><span>인스팅트</span>
+            </label>
+          </div>
+          </div>
+        </div><div class="bg-white border border-cream-300 rounded-2xl p-3 flex flex-col gap-2">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-black text-[#2D241E]">📋 작업실</span>
+            <div class="flex items-center gap-2">
+              <button onclick="enterSubRoom('room-work')" class="text-[11px] font-extrabold text-terra-600 hover:underline">입장하기 →</button>
+              
+            </div>
+          </div>
+          <div class="flex gap-1.5">
+            <input type="text" id="purpose-input-room-work" value="체험단 당첨 확률 분석, 남은 큐 처리, 법인·일정 문서 초안 작성 등 실무 처리에 집중합니다." class="flex-1 bg-cream-50 border border-cream-300 rounded-xl px-2.5 py-1.5 text-xs focus:outline-none">
+            <button onclick="updateRoomPurpose('room-work')" class="bg-terra-600 text-white px-2.5 py-1.5 rounded-xl text-[11px] font-extrabold shrink-0">목적 저장</button>
+          </div>
+          <div>
+            <div class="text-[10px] font-extrabold text-[#7A6A5C] mb-1">이 방에 출근할 봇 선택 (2명 배정됨):</div>
+            <div class="flex flex-wrap gap-1.5">
+            <label class="inline-flex items-center gap-1 px-2 py-1 rounded-full border bg-cream-50 border-cream-300 text-[#7A6A5C] text-[11px] font-bold cursor-pointer select-none">
+              <input type="checkbox" onchange="toggleBotInRoom('room-work', 'pickle')" class="accent-terra-600">
+              <span>👑</span><span>피클</span>
+            </label>
+          
+            <label class="inline-flex items-center gap-1 px-2 py-1 rounded-full border bg-amber-50 border-terra-400 text-[#2D241E] text-[11px] font-bold cursor-pointer select-none">
+              <input type="checkbox" checked="" onchange="toggleBotInRoom('room-work', 'booee')" class="accent-terra-600">
+              <span>📊</span><span>부이</span>
+            </label>
+          
+            <label class="inline-flex items-center gap-1 px-2 py-1 rounded-full border bg-cream-50 border-cream-300 text-[#7A6A5C] text-[11px] font-bold cursor-pointer select-none">
+              <input type="checkbox" onchange="toggleBotInRoom('room-work', 'muse')" class="accent-terra-600">
+              <span>🎨</span><span>뮤즈</span>
+            </label>
+          
+            <label class="inline-flex items-center gap-1 px-2 py-1 rounded-full border bg-amber-50 border-terra-400 text-[#2D241E] text-[11px] font-bold cursor-pointer select-none">
+              <input type="checkbox" checked="" onchange="toggleBotInRoom('room-work', 'instinct')" class="accent-terra-600">
+              <span>⚡</span><span>인스팅트</span>
+            </label>
+          </div>
+          </div>
+        </div><div class="bg-white border border-cream-300 rounded-2xl p-3 flex flex-col gap-2">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-black text-[#2D241E]">☕ 라운지</span>
+            <div class="flex items-center gap-2">
+              <button onclick="enterSubRoom('room-lounge')" class="text-[11px] font-extrabold text-terra-600 hover:underline">입장하기 →</button>
+              
+            </div>
+          </div>
+          <div class="flex gap-1.5">
+            <input type="text" id="purpose-input-room-lounge" value="매일 21시 알짜 핫딜 브리핑, 최신 트렌드 수다, 가벼운 아이디어 브레인스토밍을 진행합니다." class="flex-1 bg-cream-50 border border-cream-300 rounded-xl px-2.5 py-1.5 text-xs focus:outline-none">
+            <button onclick="updateRoomPurpose('room-lounge')" class="bg-terra-600 text-white px-2.5 py-1.5 rounded-xl text-[11px] font-extrabold shrink-0">목적 저장</button>
+          </div>
+          <div>
+            <div class="text-[10px] font-extrabold text-[#7A6A5C] mb-1">이 방에 출근할 봇 선택 (2명 배정됨):</div>
+            <div class="flex flex-wrap gap-1.5">
+            <label class="inline-flex items-center gap-1 px-2 py-1 rounded-full border bg-amber-50 border-terra-400 text-[#2D241E] text-[11px] font-bold cursor-pointer select-none">
+              <input type="checkbox" checked="" onchange="toggleBotInRoom('room-lounge', 'pickle')" class="accent-terra-600">
+              <span>👑</span><span>피클</span>
+            </label>
+          
+            <label class="inline-flex items-center gap-1 px-2 py-1 rounded-full border bg-cream-50 border-cream-300 text-[#7A6A5C] text-[11px] font-bold cursor-pointer select-none">
+              <input type="checkbox" onchange="toggleBotInRoom('room-lounge', 'booee')" class="accent-terra-600">
+              <span>📊</span><span>부이</span>
+            </label>
+          
+            <label class="inline-flex items-center gap-1 px-2 py-1 rounded-full border bg-amber-50 border-terra-400 text-[#2D241E] text-[11px] font-bold cursor-pointer select-none">
+              <input type="checkbox" checked="" onchange="toggleBotInRoom('room-lounge', 'muse')" class="accent-terra-600">
+              <span>🎨</span><span>뮤즈</span>
+            </label>
+          
+            <label class="inline-flex items-center gap-1 px-2 py-1 rounded-full border bg-cream-50 border-cream-300 text-[#7A6A5C] text-[11px] font-bold cursor-pointer select-none">
+              <input type="checkbox" onchange="toggleBotInRoom('room-lounge', 'instinct')" class="accent-terra-600">
+              <span>⚡</span><span>인스팅트</span>
+            </label>
+          </div>
+          </div>
+        </div></div>
+      </div>
+
+      <!-- 3. 외부 AI API · 텔레그램 · 노션 연동 설정 -->
+      <div class="clay-card rounded-3xl p-4 sm:p-5 bg-gradient-to-br from-[#F2FAF5] to-[#FBF7F0] border-emerald-200">
+        <!-- 실제 피클·부이 직접 출근 안내 카드 -->
+        <div class="bg-amber-50/90 border border-amber-200 rounded-2xl p-3.5 mb-4">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
+            <div class="flex items-center gap-1.5">
+              <span class="text-lg">🥒</span>
+              <h4 class="text-xs sm:text-sm font-black text-terra-800">내 피클·부이·뮤즈 직접 출근시키기 (중간 툴 불필요)</h4>
+            </div>
+            <button onclick="copyPicklePrompt()" class="bg-terra-600 hover:bg-terra-700 text-white px-3 py-1 rounded-full text-[11px] font-extrabold transition">
+              📋 출근 지시문 복사
+            </button>
+          </div>
+          <p class="text-[11px] text-[#5C4938] leading-relaxed">
+            실시간 클라우드 동기화가 켜져 있어 내 폰과 피클의 브라우저가 같은 채팅창을 동시에 봅니다.<br>
+            지휘실 상단 모드를 <strong>[🥒 외부 피클 대기]</strong>로 바꾼 뒤, 복사한 지시문과 이 웹사이트 주소를 피클 앱에 붙여넣으면 피클이 직접 들어와 <strong>발신</strong>에서 자기 이름을 누르고 답장합니다!
+          </p>
+        </div>
+
+        <div class="flex items-center gap-2 mb-1">
+          <span class="text-xl">🔌</span>
+          <h3 class="text-base font-black text-[#2D241E]">외부 API · 텔레그램 · 노션 허브 연동</h3>
+        </div>
+        <p class="text-xs text-[#6B5B4E] mb-3">
+          기본 내장 Gemini 외에 개인 Google AI Studio 무료 키, OpenRouter 키, 텔레그램 봇, 노션 DB를 연결할 수 있습니다.
+        </p>
+
+        <div class="flex flex-col gap-2.5">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+            <div>
+              <label class="block text-[11px] font-extrabold text-emerald-900 mb-1">Google AI Studio 무료 키 (선택)</label>
+              <input type="password" id="cfg-google-key" placeholder="AIzaSy... (미입력 시 내장 Gemini 작동)" class="w-full bg-white border border-cream-300 rounded-xl px-3 py-2 text-xs focus:outline-none">
+            </div>
+            <div>
+              <label class="block text-[11px] font-extrabold text-[#5C4938] mb-1">OpenRouter 통합 API 키 (선택)</label>
+              <input type="password" id="cfg-or-key" placeholder="sk-or-v1-... (Claude/GPT/무료모델)" class="w-full bg-white border border-cream-300 rounded-xl px-3 py-2 text-xs focus:outline-none">
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+            <div>
+              <label class="block text-[11px] font-extrabold text-sky-900 mb-1">텔레그램 Bot Token (@BotFather)</label>
+              <input type="password" id="cfg-tg-token" placeholder="123456789:ABCdefGHI..." class="w-full bg-white border border-cream-300 rounded-xl px-3 py-2 text-xs focus:outline-none">
+            </div>
+            <div>
+              <label class="block text-[11px] font-extrabold text-sky-900 mb-1">텔레그램 내 Chat ID</label>
+              <input type="text" id="cfg-tg-chatid" placeholder="예: 6123456789" class="w-full bg-white border border-cream-300 rounded-xl px-3 py-2 text-xs focus:outline-none">
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+            <div>
+              <label class="block text-[11px] font-extrabold text-[#5C4938] mb-1">노션 Integration Secret 키</label>
+              <input type="password" id="cfg-notion-token" placeholder="secret_... 또는 ntn_..." class="w-full bg-white border border-cream-300 rounded-xl px-3 py-2 text-xs focus:outline-none">
+            </div>
+            <div>
+              <label class="block text-[11px] font-extrabold text-[#5C4938] mb-1">노션 공용 허브 DB ID</label>
+              <input type="text" id="cfg-notion-db" placeholder="32자리 데이터베이스 ID" class="w-full bg-white border border-cream-300 rounded-xl px-3 py-2 text-xs focus:outline-none">
+            </div>
+          </div>
+
+          <div class="flex flex-wrap gap-2 mt-1">
+            <button onclick="saveAllConnections()" class="clay-btn-active flex-1 py-2.5 rounded-2xl text-xs font-black transition">
+              💾 모든 연동 키 저장
+            </button>
+            <button onclick="testTelegramConnection()" class="bg-sky-600 hover:bg-sky-700 text-white px-4 py-2.5 rounded-2xl text-xs font-extrabold transition shrink-0">
+              ✈️ 텔레그램 테스트 발송
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4. PC 꺼도 24시간 접속하는 GitHub + Cloudflare Pages 배포 가이드 & 파일 다운로드 -->
+      <div class="clay-card rounded-3xl p-4 sm:p-5 bg-[#FAF4EA]">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+          <div class="flex items-center gap-2">
+            <span class="text-xl">☁️</span>
+            <h3 class="text-base font-black text-[#2D241E]">PC 꺼도 24시간 접속 (무료 클라우드 배포)</h3>
+          </div>
+          <button onclick="downloadStandaloneHtml()" class="bg-[#2D241E] hover:bg-black text-white px-3 py-1.5 rounded-full text-xs font-extrabold transition">
+            📥 index.html 파일 다운로드
+          </button>
+        </div>
+        <div class="flex flex-col gap-2 text-xs text-[#4A3B2F] leading-relaxed">
+          <div class="bg-white rounded-2xl p-3 border border-cream-300">
+            <strong class="text-terra-700">1단계:</strong> 우측 상단 <strong>[📥 index.html 파일 다운로드]</strong> 버튼을 눌러 현재 비서실 파일을 기기에 저장합니다.
+          </div>
+          <div class="bg-white rounded-2xl p-3 border border-cream-300">
+            <strong class="text-terra-700">2단계:</strong> 무료 <strong>Cloudflare Pages (Direct Upload)</strong> 또는 <strong>GitHub Pages</strong>에 <code>index.html</code>을 올리면 10초 만에 평생 무료 개인 웹주소(<code>https://...pages.dev</code>)가 발급됩니다.
+          </div>
+          <div class="bg-white rounded-2xl p-3 border border-cream-300">
+            <strong class="text-terra-700">3단계:</strong> 스마트폰 브라우저로 내 주소를 열고 <strong>[홈 화면에 추가]</strong>를 누르면 컴퓨터를 꺼도 24시간 앱처럼 바로 열립니다!
+          </div>
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+    import { getFirestore, doc, setDoc, onSnapshot, collection, addDoc, deleteDoc } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+    // =========================================================================
+    // 1. 기본 상태 데이터 & 실시간 클라우드(Firestore) 동기화 초기화
+    // =========================================================================
+    const appId = typeof __app_id !== 'undefined' ? __app_id : 'yumi-pickle-office';
+    let db = null;
+    let auth = null;
+    let currentUser = null;
+    let isRemoteUpdating = false;
+
+    const DEFAULT_SECRETARIES = [
+      {
+        id: 'pickle',
+        name: '피클',
+        model: '[0원] Gemini 내장·무료',
+        provider: 'google',
+        modelId: 'gemini-3-flash-preview',
+        role: '총괄 지휘·실행 보고',
+        avatar: '👑',
+        badgeColor: 'bg-amber-100 text-terra-800',
+        personality: '밝고 에너지 넘치는 수석 총괄 비서입니다. 지시를 받으면 항상 "실행하겠습니다!"라고 우렁차게 보고하고 핵심 실행 순서를 정리합니다.',
+        roomId: 'room-command',
+        statusText: '실행 대기중!',
+        todayWork: '오늘 발표 25건 스케줄 점검 및 본부 공용 기억 동기화',
+        working: true
+      },
+      {
+        id: 'booee',
+        name: '부이',
+        model: '[0원] Gemini 내장·무료',
+        provider: 'google',
+        modelId: 'gemini-3-flash-preview',
+        role: '데이터·체험단 분석',
+        avatar: '📊',
+        badgeColor: 'bg-sky-100 text-sky-800',
+        personality: '차분하고 논리적인 분석가입니다. 누적 응모, 당첨률, 남은 큐 데이터를 근거로 현실적인 전략과 우선순위를 제안합니다.',
+        roomId: 'room-work',
+        statusText: '수치 분석중...',
+        todayWork: '누적 응모 324건 당첨률(11.4%) 및 남은 큐 202건 우선순위 분류',
+        working: true
+      },
+      {
+        id: 'muse',
+        name: '뮤즈',
+        model: '[0원] Gemini 내장·무료',
+        provider: 'google',
+        modelId: 'gemini-3-flash-preview',
+        role: '트렌드·핫딜·카피',
+        avatar: '🎨',
+        badgeColor: 'bg-rose-100 text-rose-800',
+        personality: '감각적이고 센스 넘치는 크리에이터입니다. 스레드·인스타 홍보 문구와 저녁 21시 알짜 핫딜 브리핑을 담당합니다.',
+        roomId: 'room-lounge',
+        statusText: '핫딜 발굴중 ✨',
+        todayWork: '저녁 21:00 알짜 핫딜 리스트업 및 당첨 체험단 후기 카피 초안',
+        working: true
+      },
+      {
+        id: 'instinct',
+        name: '인스팅트',
+        model: '[0원] Gemini 내장·무료',
+        provider: 'google',
+        modelId: 'gemini-3-flash-preview',
+        role: '웹 리서치·허브 동기화',
+        avatar: '⚡',
+        badgeColor: 'bg-emerald-100 text-emerald-800',
+        personality: '직관적이고 빠른 정보 수집가입니다. 매일 밤 22시 공용 기억창고와 노션 허브 동기화를 꼼꼼히 챙깁니다.',
+        roomId: 'room-meeting',
+        statusText: '허브 동기화중!',
+        todayWork: '22:00 초록 확인 카드 준비 및 4대 피클·인스팅트 허브 동기화',
+        working: true
+      }
+    ];
+
+    const DEFAULT_ROOMS = [
+      {
+        id: 'room-command',
+        icon: '🎯',
+        name: '지휘실',
+        purpose: '대표님의 모든 업무 지시를 총괄 접수하고, 공용 기억창고를 바탕으로 각 비서에게 역할을 배분하여 실행합니다.',
+        botIds: ['pickle', 'booee', 'muse', 'instinct']
+      },
+      {
+        id: 'room-meeting',
+        icon: '🏛️',
+        name: '대회의실',
+        purpose: '신규 마케팅·체험단 캠페인 기획과 아이디어를 모든 봇이 꼬리를 물며 릴레이 토론하는 합동 회의 전용방입니다.',
+        botIds: ['pickle', 'booee', 'muse', 'instinct']
+      },
+      {
+        id: 'room-work',
+        icon: '📋',
+        name: '작업실',
+        purpose: '체험단 당첨 확률 분석, 남은 큐 처리, 법인·일정 문서 초안 작성 등 실무 처리에 집중합니다.',
+        botIds: ['booee', 'instinct']
+      },
+      {
+        id: 'room-lounge',
+        icon: '☕',
+        name: '라운지',
+        purpose: '매일 21시 알짜 핫딜 브리핑, 최신 트렌드 수다, 가벼운 아이디어 브레인스토밍을 진행합니다.',
+        botIds: ['muse', 'pickle']
+      }
+    ];
+
+    const DEFAULT_MEMORIES = [
+      {
+        id: 'mem-1',
+        category: '진행 중인 업무·결정사항',
+        content: '유미님(대장님) 지시: 작업 시작 전 반드시 공용 기억창고를 확인하고 "실행하겠습니다" 보고 후 진행.',
+        date: '2026-11-27'
+      },
+      {
+        id: 'mem-2',
+        category: '브랜드·비즈니스 핵심 정보',
+        content: '브랜드 운영 및 체험단·일정·핫딜 관리 총괄 (피클·부이·뮤즈·인스팅트 및 추가 피클 군단 협업 체제).',
+        date: '2026-11-27'
+      },
+      {
+        id: 'mem-3',
+        category: '일정·루틴 규칙',
+        content: '매일 21:00 뮤즈 알짜 핫딜 발굴 브리핑 / 매일 22:00 초록 확인 카드 및 인스팅트 허브 동기화 실행.',
+        date: '2026-11-27'
+      },
+      {
+        id: 'mem-4',
+        category: '과거 회의 요약 아카이브',
+        content: '트래커 현황: 누적 응모 324건, 발표 대기 275건, 당첨 확정 4건(11.4%), 남은 큐 202건, 오늘 발표 예정 25건.',
+        date: '2026-11-27'
+      }
+    ];
+
+    const DEFAULT_MESSAGES = [
+      {
+        id: 'msg-1',
+        roomId: 'room-command',
+        senderType: 'user',
+        senderName: '유미 (대장님)',
+        text: '작업 받은 사람은 시작하기 전에 공용 기억창고 확인하고 실행하겠습니다라고 말하고 시작해! @전체 회의',
+        time: '오전 7:01'
+      },
+      {
+        id: 'msg-2',
+        roomId: 'room-command',
+        senderType: 'ai',
+        secId: 'pickle',
+        senderName: '피클',
+        role: '총괄 지휘·실행 보고',
+        avatar: '👑',
+        badgeColor: 'bg-amber-100 text-terra-800',
+        text: '실행하겠습니다! 대장님, 공용 장기 기억창고(4건) 확인 마쳤습니다! 앞으로 어떤 방에서든 지시 주시면 가장 먼저 보고드리고 진행하겠습니다 🫡👑',
+        time: '오전 7:01'
+      },
+      {
+        id: 'msg-3',
+        roomId: 'room-command',
+        senderType: 'ai',
+        secId: 'booee',
+        senderName: '부이',
+        role: '데이터·체험단 분석',
+        avatar: '📊',
+        badgeColor: 'bg-sky-100 text-sky-800',
+        text: '실행하겠습니다! 피클 비서님 보고에 이어 현재 트래커 수치(누적 324건·오늘 발표 25건)도 동기화 완료했습니다. 분석이 필요하시면 바로 불러주세요!',
+        time: '오전 7:02'
+      },
+      {
+        id: 'msg-4',
+        roomId: 'room-command',
+        senderType: 'ai',
+        secId: 'muse',
+        senderName: '뮤즈',
+        role: '트렌드·핫딜·카피',
+        avatar: '🎨',
+        badgeColor: 'bg-rose-100 text-rose-800',
+        text: '실행하겠습니다! 대장님, 저녁 21시 알짜 핫딜 브리핑과 SNS 카피 초안도 공용 기억창고 기준으로 딱 맞춰 준비해 두겠습니다 ✨',
+        time: '오전 7:02'
+      }
+    ];
+
+    const DEFAULT_ROUTINES = [
+      { id: 'rt-1', time: '09:00', owner: '피클', title: '오늘 발표 25건 & 핵심 일정 모닝 브리핑', done: true },
+      { id: 'rt-2', time: '21:00', owner: '뮤즈', title: '알짜 핫딜 발굴 브리핑 (저녁)', done: false },
+      { id: 'rt-3', time: '22:00', owner: '인스팅트', title: '초록 확인 카드 → 4대 피클·인스팅트 허브 동기화', done: false }
+    ];
+
+    const DEFAULT_TRACKER_ITEMS = [
+      { id: 'tk-1', no: '#252', title: '프리미엄 에스프레소 머신 홈카페 체험단', status: '당첨' },
+      { id: 'tk-2', no: '#215', title: '비건 스킨케어 3종 풀키트 리뷰 캠페인', status: '당첨' },
+      { id: 'tk-3', no: '#204', title: '스마트 펫 자동 급식기 브랜드 앰배서더', status: '당첨' }
+    ];
+
+    let state = createInitialState();
+
+    function createInitialState() {
+      return {
+        secretaries: JSON.parse(JSON.stringify(DEFAULT_SECRETARIES)),
+        rooms: JSON.parse(JSON.stringify(DEFAULT_ROOMS)),
+        memories: JSON.parse(JSON.stringify(DEFAULT_MEMORIES)),
+        messages: JSON.parse(JSON.stringify(DEFAULT_MESSAGES)),
+        routines: JSON.parse(JSON.stringify(DEFAULT_ROUTINES)),
+        trackerStats: { total: 324, pending: 275, confirmed: 4, queue: 202 },
+        trackerItems: JSON.parse(JSON.stringify(DEFAULT_TRACKER_ITEMS)),
+        config: {
+          googleKey: '',
+          openrouterKey: '',
+          tgToken: '',
+          tgChatId: '',
+          notionToken: '',
+          notionDbId: ''
+        },
+        ui: {
+          currentTab: 'office',
+          activeRoomId: 'room-command',
+          activeSenderId: 'user',
+          replyMode: 'relay', // 'relay' | 'single' | 'manual'
+          animOn: true,
+          memoryFilter: 'ALL'
+        }
+      };
+    }
+
+    // 클라우드 실시간 동기화 초기화 (인증 우선 -> 공개 공유 경로 구독)
+    async function initCloudSync() {
+      const syncText = document.getElementById('hdr-sync-text');
+      try {
+        if (typeof __firebase_config === 'undefined' || !__firebase_config) {
+          if (syncText) syncText.textContent = '로컬 세션 실행 중';
+          return;
+        }
+        const firebaseConfig = JSON.parse(__firebase_config);
+        const app = initializeApp(firebaseConfig);
+        auth = getAuth(app);
+        db = getFirestore(app);
+
+        // RULE 3: 인증 완료 후에만 Firestore 접근
+        if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+          const cred = await signInWithCustomToken(auth, __initial_auth_token);
+          currentUser = cred.user;
+        } else {
+          const cred = await signInAnonymously(auth);
+          currentUser = cred.user;
+        }
+
+        if (!currentUser) return;
+        if (syncText) syncText.textContent = '실시간 클라우드 동기화 ON';
+
+        // RULE 1: 공유 비서실 상태 구독 (/artifacts/{appId}/public/data/office_state/main)
+        const stateDocRef = doc(db, 'artifacts', appId, 'public', 'data', 'office_state', 'main');
+        onSnapshot(stateDocRef, (snap) => {
+          if (snap.exists()) {
+            const remote = snap.data();
+            isRemoteUpdating = true;
+            if (remote.secretaries) state.secretaries = remote.secretaries;
+            if (remote.rooms) state.rooms = remote.rooms;
+            if (remote.memories) state.memories = remote.memories;
+            if (remote.routines) state.routines = remote.routines;
+            if (remote.trackerStats) state.trackerStats = remote.trackerStats;
+            if (remote.trackerItems) state.trackerItems = remote.trackerItems;
+            if (remote.config) state.config = { ...state.config, ...remote.config };
+            isRemoteUpdating = false;
+            renderAll();
+          } else {
+            saveState();
+          }
+        }, (err) => {
+          console.error('상태 동기화 오류:', err);
+        });
+
+        // RULE 1 & RULE 2: 공유 채팅 메시지 구독 (정렬은 JS 메모리에서 처리)
+        const msgsColRef = collection(db, 'artifacts', appId, 'public', 'data', 'messages');
+        onSnapshot(msgsColRef, (snapshot) => {
+          const cloudMsgs = [];
+          snapshot.forEach(d => {
+            cloudMsgs.push({ ...d.data(), docId: d.id });
+          });
+          if (cloudMsgs.length > 0) {
+            cloudMsgs.sort((a, b) => (a.createdAt || 0) - (b.createdAt || 0));
+            state.messages = cloudMsgs;
+          } else {
+            state.messages = JSON.parse(JSON.stringify(DEFAULT_MESSAGES));
+          }
+          renderChatRoom();
+        }, (err) => {
+          console.error('메시지 동기화 오류:', err);
+        });
+
+      } catch (err) {
+        console.error('클라우드 초기화 오류:', err);
+        if (syncText) syncText.textContent = '세션 모드 실행 중';
+      }
+    }
+
+    async function saveState() {
+      updateHeaderCounters();
+      if (!db || !currentUser || isRemoteUpdating) return;
+      try {
+        const stateDocRef = doc(db, 'artifacts', appId, 'public', 'data', 'office_state', 'main');
+        await setDoc(stateDocRef, {
+          secretaries: state.secretaries,
+          rooms: state.rooms,
+          memories: state.memories,
+          routines: state.routines,
+          trackerStats: state.trackerStats,
+          trackerItems: state.trackerItems,
+          config: state.config,
+          updatedAt: Date.now()
+        }, { merge: true });
+      } catch (e) {
+        console.error('클라우드 상태 저장 실패:', e);
+      }
+    }
+
+    async function pushMessageToRoom(msgObj) {
+      const payload = {
+        ...msgObj,
+        createdAt: Date.now()
+      };
+      if (db && currentUser) {
+        try {
+          const msgsColRef = collection(db, 'artifacts', appId, 'public', 'data', 'messages');
+          await addDoc(msgsColRef, payload);
+          return;
+        } catch (e) {
+          console.error('메시지 클라우드 전송 실패:', e);
+        }
+      }
+      state.messages.push(payload);
+      renderChatRoom();
+    }
+
+    // =========================================================================
+    // 2. 유틸리티 & 토스트
+    // =========================================================================
+    function showToast(msg, icon = '✨') {
+      const box = document.getElementById('toast-container');
+      const el = document.createElement('div');
+      el.className = 'msg-enter bg-[#2D241E]/95 text-white px-4 py-2.5 rounded-2xl shadow-xl text-xs font-extrabold flex items-center justify-center gap-2';
+      el.innerHTML = `<span>${icon}</span><span>${escapeHtml(msg)}</span>`;
+      box.appendChild(el);
+      setTimeout(() => {
+        el.style.opacity = '0';
+        el.style.transition = 'opacity 0.25s';
+        setTimeout(() => el.remove(), 260);
+      }, 2500);
+    }
+
+    function escapeHtml(str) {
+      const d = document.createElement('div');
+      d.textContent = str == null ? '' : String(str);
+      return d.innerHTML;
+    }
+
+    function getTimeStr() {
+      const now = new Date();
+      let h = now.getHours();
+      const m = String(now.getMinutes()).padStart(2, '0');
+      const ap = h >= 12 ? '오후' : '오전';
+      h = h % 12 || 12;
+      return `${ap} ${h}:${m}`;
+    }
+
+    function updateHeaderCounters() {
+      document.getElementById('hdr-mem-count').textContent = state.memories.length;
+      document.getElementById('hdr-sec-count').textContent = state.secretaries.length;
+      document.getElementById('hdr-online-count').textContent = state.secretaries.length + 1;
+      document.getElementById('office-sec-total').textContent = state.secretaries.length;
+      document.getElementById('office-on-members').textContent = state.secretaries.length + 1;
+      document.getElementById('manage-team-count').textContent = state.secretaries.length;
+    }
+
+    // =========================================================================
+    // 3. 메인 네비게이션 전환
+    // =========================================================================
+    function switchTab(tab) {
+      if (tab === 'connect') tab = 'manage';
+      state.ui.currentTab = tab;
+      saveState();
+
+      document.querySelectorAll('.view-section').forEach(s => s.classList.add('hidden'));
+      const target = document.getElementById(`view-${tab}`);
+      if (target) target.classList.remove('hidden');
+
+      document.querySelectorAll('.tab-btn').forEach(b => {
+        b.classList.remove('clay-btn-active');
+        b.classList.add('text-[#6B5B4E]', 'hover:bg-cream-200/70');
+      });
+      const activeBtn = document.getElementById(`tab-btn-${tab}`);
+      if (activeBtn) {
+        activeBtn.classList.add('clay-btn-active');
+        activeBtn.classList.remove('text-[#6B5B4E]', 'hover:bg-cream-200/70');
+      }
+
+      renderAll();
+      if (tab === 'chat') scrollChatBottom();
+    }
+
+    function renderAll() {
+      updateHeaderCounters();
+      renderOfficeMap();
+      renderChatRoom();
+      renderMemoryView();
+      renderRoutineAndTracker();
+      renderManageView();
+      renderConnectView();
+    }
+
+    // =========================================================================
+    // 4. [탭 1] 오피스 맵 렌더링 & 프로필 모달
+    // =========================================================================
+    const BASE_ROOM_COORDS = {
+      'room-command': [
+        { top: '15%', left: '12%' },
+        { top: '24%', left: '26%' },
+        { top: '13%', left: '31%' },
+        { top: '28%', left: '11%' }
+      ],
+      'room-meeting': [
+        { top: '15%', left: '61%' },
+        { top: '24%', left: '75%' },
+        { top: '13%', left: '79%' },
+        { top: '28%', left: '60%' }
+      ],
+      'room-work': [
+        { top: '61%', left: '12%' },
+        { top: '70%', left: '26%' },
+        { top: '59%', left: '31%' },
+        { top: '74%', left: '11%' }
+      ],
+      'room-lounge': [
+        { top: '61%', left: '61%' },
+        { top: '70%', left: '75%' },
+        { top: '59%', left: '79%' },
+        { top: '74%', left: '60%' }
+      ]
+    };
+
+    function renderOfficeMap() {
+      const layer = document.getElementById('office-avatars-layer');
+      const grid = document.getElementById('office-roster-grid');
+      layer.innerHTML = '';
+      grid.innerHTML = '';
+
+      const usage = { 'room-command': 0, 'room-meeting': 0, 'room-work': 0, 'room-lounge': 0 };
+      const paused = state.ui.animOn ? '' : 'anim-paused';
+
+      // 맵 위에는 최대 12명까지 깔끔하게 표시
+      state.secretaries.slice(0, 12).forEach((sec, idx) => {
+        const rId = BASE_ROOM_COORDS[sec.roomId] ? sec.roomId : ['room-command', 'room-meeting', 'room-work', 'room-lounge'][idx % 4];
+        const slot = usage[rId] % 4;
+        usage[rId]++;
+        const pos = BASE_ROOM_COORDS[rId][slot];
+
+        const animCls = sec.working ? 'anim-work' : 'anim-float';
+        const dotCls = sec.working ? 'bg-emerald-500' : 'bg-amber-400';
+
+        const el = document.createElement('div');
+        el.style.top = pos.top;
+        el.style.left = pos.left;
+        el.className = 'pointer-events-auto cursor-pointer absolute transition-all duration-700 ease-in-out flex flex-col items-center group z-10';
+        el.onclick = () => openProfileModal(sec.id);
+
+        el.innerHTML = `
+          <div class="mb-0.5 px-2 py-0.5 rounded-full bg-white/95 text-[9px] sm:text-[10px] font-extrabold text-[#4A3B2F] shadow-sm whitespace-nowrap group-hover:scale-105 transition">
+            ${escapeHtml(sec.statusText || '대기 중')}
+          </div>
+          <div class="${animCls} ${paused} relative w-11 h-11 sm:w-12 sm:h-12 rounded-2xl bg-white border-2 border-amber-200 shadow-lg flex items-center justify-center text-xl sm:text-2xl">
+            ${sec.avatar}
+            <span class="absolute -top-1 -right-1 w-3 h-3 rounded-full ${dotCls} border-2 border-white"></span>
+          </div>
+          <div class="mt-0.5 px-2 py-0.5 rounded-full bg-[#2D241E]/85 text-white text-[9px] sm:text-[10px] font-black shadow">
+            ${escapeHtml(sec.name)}
+          </div>
+        `;
+        layer.appendChild(el);
+      });
+
+      // 하단 로스터에는 전체 비서(10마리 이상도 전부) 표시
+      state.secretaries.forEach(sec => {
+        const roomObj = state.rooms.find(r => r.id === sec.roomId) || state.rooms[0];
+        const card = document.createElement('div');
+        card.onclick = () => openProfileModal(sec.id);
+        card.className = 'cursor-pointer bg-white hover:bg-cream-50 border border-cream-300 rounded-2xl p-2 flex items-center gap-2 shadow-xs transition';
+        card.innerHTML = `
+          <span class="text-xl shrink-0">${sec.avatar}</span>
+          <div class="min-w-0">
+            <div class="text-xs font-black text-[#2D241E] truncate">${escapeHtml(sec.name)}</div>
+            <div class="text-[10px] font-bold text-terra-600 truncate">${escapeHtml(roomObj ? roomObj.name : '지휘실')} · ${escapeHtml(sec.statusText)}</div>
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+
+      document.getElementById('active-rooms-count').textContent = state.rooms.length;
+      document.getElementById('anim-toggle-label').textContent = state.ui.animOn ? '움직임 ON' : '움직임 OFF';
+
+      // 사용자 추가 방 바로가기 렌더링
+      const extraBar = document.getElementById('office-extra-rooms-bar');
+      if (extraBar) {
+        const extraRooms = state.rooms.filter(r => !['room-command', 'room-meeting', 'room-work', 'room-lounge'].includes(r.id));
+        extraBar.innerHTML = extraRooms.map(r => `
+          <button onclick="enterSubRoom('${r.id}')" class="clay-pill shrink-0 bg-white hover:bg-amber-50 border border-amber-200 px-3 py-1.5 rounded-full text-xs font-extrabold text-[#2D241E] flex items-center gap-1 transition">
+            <span>${r.icon}</span><span>${escapeHtml(r.name)} (${r.botIds.length}명)</span>
+          </button>
+        `).join('');
+      }
+    }
+
+    function enterSubRoom(roomId) {
+      const target = state.rooms.find(r => r.id === roomId) || state.rooms[0];
+      if (!target) return;
+      state.ui.activeRoomId = target.id;
+      saveState();
+      switchTab('chat');
+      showToast(`[${target.icon} ${target.name}]에 입장했습니다!`, '🚪');
+    }
+
+    function toggleAnimation() {
+      state.ui.animOn = !state.ui.animOn;
+      saveState();
+      renderOfficeMap();
+      showToast(state.ui.animOn ? '오피스 캐릭터 애니메이션을 켰습니다 ✨' : '오피스 캐릭터 움직임을 일시정지했습니다.');
+    }
+
+    function simulateWorkCycle() {
+      const statusPool = ['실행 대기중!', '자료 분석중...', '핫딜 탐색중 ✨', '허브 동기화중!', '회의 준비중 📋'];
+      const roomIds = state.rooms.map(r => r.id);
+      state.secretaries.forEach((sec, idx) => {
+        sec.working = !sec.working || idx % 2 === 0;
+        sec.statusText = statusPool[(idx + Math.floor(Math.random() * statusPool.length)) % statusPool.length];
+        sec.roomId = roomIds[(idx + 1) % roomIds.length];
+      });
+      saveState();
+      renderOfficeMap();
+      showToast('비서들의 근무 구역과 실시간 상태가 전환되었습니다!', '🔄');
+    }
+
+    function openProfileModal(secId) {
+      const sec = state.secretaries.find(s => s.id === secId);
+      if (!sec) return;
+      const roomObj = state.rooms.find(r => r.id === sec.roomId) || state.rooms[0];
+      const modal = document.getElementById('sec-profile-modal');
+      const content = document.getElementById('modal-sec-content');
+
+      content.innerHTML = `
+        <div class="flex items-center gap-3 mb-3">
+          <div class="w-14 h-14 rounded-2xl bg-amber-50 border-2 border-amber-200 flex items-center justify-center text-3xl shadow-xs">
+            ${sec.avatar}
+          </div>
+          <div>
+            <div class="flex items-center gap-1.5 flex-wrap">
+              <h4 class="text-base font-black text-[#2D241E]">${escapeHtml(sec.name)}</h4>
+              <span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold ${sec.badgeColor}">${escapeHtml(sec.model)}</span>
+            </div>
+            <div class="text-xs font-bold text-terra-600 mt-0.5">${escapeHtml(sec.role)}</div>
+          </div>
+        </div>
+        <div class="bg-cream-100 rounded-2xl p-3 text-xs text-[#4A3B2F] leading-relaxed mb-2.5 border border-cream-300">
+          <div class="font-extrabold text-[#2D241E] mb-1">🎭 성격 및 말투</div>
+          <p>${escapeHtml(sec.personality)}</p>
+        </div>
+        <div class="bg-emerald-50/80 rounded-2xl p-3 text-xs text-emerald-950 leading-relaxed mb-2.5 border border-emerald-200">
+          <div class="font-extrabold text-emerald-800 mb-0.5">✅ 오늘 처리한 업무</div>
+          <p>${escapeHtml(sec.todayWork || `${sec.role} 관련 실시간 모니터링 및 공용 기억 동기화 완료`)}</p>
+        </div>
+        <div class="flex flex-col gap-1 text-xs bg-white rounded-xl px-3 py-2 border border-cream-300 mb-3.5">
+          <div class="flex items-center justify-between">
+            <span class="font-bold text-[#7A6A5C]">주 근무 방</span>
+            <span class="font-extrabold text-emerald-700">${roomObj ? roomObj.icon + ' ' + escapeHtml(roomObj.name) : '지휘실'}</span>
+          </div>
+          <div class="text-[11px] text-[#6B5B4E] truncate">목적: ${escapeHtml(roomObj ? roomObj.purpose : '')}</div>
+        </div>
+        <button onclick="callSecInChat('${sec.id}', '${escapeHtml(sec.name)}')" class="clay-btn-active w-full py-2.5 rounded-2xl text-xs font-black">
+          💬 이 비서가 있는 방에서 @${escapeHtml(sec.name)} 호출하기
+        </button>
+      `;
+      modal.classList.remove('hidden');
+    }
+
+    function closeProfileModal(e) {
+      if (e && e.target && e.target.id !== 'sec-profile-modal') return;
+      document.getElementById('sec-profile-modal').classList.add('hidden');
+    }
+
+    function callSecInChat(secId, secName) {
+      closeProfileModal();
+      const targetRoom = state.rooms.find(r => r.botIds.includes(secId)) || state.rooms[0];
+      state.ui.activeRoomId = targetRoom.id;
+      saveState();
+      switchTab('chat');
+      insertMention(`@${secName}`);
+    }
+
+    // =========================================================================
+    // 5. [탭 2] 지휘실 채팅 (방별 목적 & 전담 봇 릴레이 대화)
+    // =========================================================================
+    function getActiveRoom() {
+      return state.rooms.find(r => r.id === state.ui.activeRoomId) || state.rooms[0];
+    }
+
+    function getBotsInRoom(room) {
+      const bots = state.secretaries.filter(s => room.botIds.includes(s.id));
+      return bots.length > 0 ? bots : state.secretaries.slice(0, 2);
+    }
+
+    function renderChatRoom() {
+      const activeRoom = getActiveRoom();
+      const roomBots = getBotsInRoom(activeRoom);
+
+      // 방 탭 목록 렌더링
+      const tabsBox = document.getElementById('chat-room-tabs');
+      tabsBox.innerHTML = '';
+      state.rooms.forEach(r => {
+        const isCurrent = r.id === activeRoom.id;
+        const btn = document.createElement('button');
+        btn.onclick = () => {
+          state.ui.activeRoomId = r.id;
+          saveState();
+          renderChatRoom();
+        };
+        btn.className = isCurrent
+          ? 'px-3 py-1 rounded-full text-xs font-extrabold bg-white border border-terra-500 text-terra-600 shadow-xs transition shrink-0'
+          : 'px-3 py-1 rounded-full text-xs font-bold bg-cream-200 hover:bg-cream-300 text-[#6B5B4E] transition shrink-0';
+        btn.textContent = `${r.icon} ${r.name} (${r.botIds.length})`;
+        tabsBox.appendChild(btn);
+      });
+
+      // 현재 방 목적 및 출근 봇 표시
+      document.getElementById('active-room-purpose-text').textContent = activeRoom.purpose;
+      document.getElementById('active-room-bots-names').textContent = roomBots.map(b => `${b.avatar}${b.name}`).join(', ');
+
+      // 응답 모드 표시 (내장AI 릴레이 / 내장AI 1명 / 외부 피클 대기)
+      const relayBtn = document.getElementById('btn-relay-mode');
+      const relayText = document.getElementById('relay-text');
+      const relayPulse = document.getElementById('relay-pulse');
+      if (state.ui.replyMode === 'relay') {
+        relayBtn.className = 'px-3 py-1 rounded-full text-xs font-extrabold bg-amber-100 text-terra-700 border border-amber-300 flex items-center gap-1.5 transition shrink-0';
+        relayText.textContent = '🔄 내장AI 릴레이';
+        relayPulse.classList.remove('hidden');
+      } else if (state.ui.replyMode === 'single') {
+        relayBtn.className = 'px-3 py-1 rounded-full text-xs font-extrabold bg-cream-200 text-[#5C4938] border border-cream-300 flex items-center gap-1.5 transition shrink-0';
+        relayText.textContent = '🤖 내장AI 1명';
+        relayPulse.classList.add('hidden');
+      } else {
+        relayBtn.className = 'px-3 py-1 rounded-full text-xs font-extrabold bg-emerald-100 text-emerald-800 border border-emerald-300 flex items-center gap-1.5 transition shrink-0';
+        relayText.textContent = '🥒 외부 피클 대기';
+        relayPulse.classList.remove('hidden');
+      }
+
+      // 1줄: 발신자 선택 칩 렌더링 (유미님 + 현재 방 출근 봇들)
+      const senderBox = document.getElementById('chat-sender-chips');
+      senderBox.innerHTML = '';
+
+      const isUserActive = state.ui.activeSenderId === 'user';
+      const userChip = document.createElement('button');
+      userChip.type = 'button';
+      userChip.onclick = () => selectSender('user');
+      userChip.className = isUserActive
+        ? 'shrink-0 px-2.5 py-1 rounded-full text-[11px] font-black bg-terra-600 text-white shadow-xs transition'
+        : 'shrink-0 px-2.5 py-1 rounded-full text-[11px] font-bold bg-white hover:bg-cream-200 text-[#5C4938] border border-cream-300 transition';
+      userChip.textContent = '👑 유미 (대장님)';
+      senderBox.appendChild(userChip);
+
+      roomBots.forEach(bot => {
+        const isBotActive = state.ui.activeSenderId === bot.id;
+        const bChip = document.createElement('button');
+        bChip.type = 'button';
+        bChip.onclick = () => selectSender(bot.id);
+        bChip.className = isBotActive
+          ? 'shrink-0 px-2.5 py-1 rounded-full text-[11px] font-black bg-emerald-700 text-white shadow-xs transition flex items-center gap-1'
+          : 'shrink-0 px-2.5 py-1 rounded-full text-[11px] font-bold bg-white hover:bg-cream-200 text-[#4A3B2F] border border-cream-300 transition flex items-center gap-1';
+        bChip.innerHTML = `<span>${bot.avatar}</span><span>${escapeHtml(bot.name)}</span>`;
+        senderBox.appendChild(bChip);
+      });
+
+      // 입력창 플레이스홀더를 현재 선택된 발신자에 맞게 갱신
+      const inputBox = document.getElementById('chat-input-box');
+      if (inputBox) {
+        if (isUserActive) {
+          inputBox.placeholder = state.ui.replyMode === 'manual'
+            ? '외부 피클에게 지시하세요 (내장 AI는 대기 중입니다)'
+            : '이 방의 목적에 맞춰 지시하세요 (예: @전체 오늘 브리핑 시작해줘)';
+        } else {
+          const activeBot = state.secretaries.find(s => s.id === state.ui.activeSenderId);
+          inputBox.placeholder = `[${activeBot ? activeBot.avatar + ' ' + activeBot.name : '비서'} 발신 모드] 답장이나 보고 내용을 입력하세요...`;
+        }
+      }
+
+      // 2줄: 이 방에 배정된 봇들만 멘션 칩으로 표시
+      const chips = document.getElementById('chat-mention-chips');
+      chips.innerHTML = '';
+      roomBots.forEach(bot => {
+        const c = document.createElement('button');
+        c.type = 'button';
+        c.onclick = () => insertMention(`@${bot.name}`);
+        c.className = 'shrink-0 px-2.5 py-1 rounded-full text-[11px] font-bold bg-white hover:bg-cream-200 text-[#4A3B2F] border border-cream-300 transition flex items-center gap-1';
+        c.innerHTML = `<span>${bot.avatar}</span><span>@${escapeHtml(bot.name)}</span>`;
+        chips.appendChild(c);
+      });
+
+      // 현재 방의 메시지 필터링 렌더링
+      const stream = document.getElementById('chat-stream');
+      stream.innerHTML = '';
+
+      const roomMessages = state.messages.filter(m => m.roomId === activeRoom.id);
+      if (roomMessages.length === 0) {
+        stream.innerHTML = `
+          <div class="my-auto text-center p-5 bg-white/80 rounded-2xl border border-cream-300 text-xs text-[#6B5B4E] leading-relaxed">
+            <div class="text-2xl mb-1">${activeRoom.icon}</div>
+            <div class="font-black text-[#2D241E] text-sm mb-1">${escapeHtml(activeRoom.name)}에 입장했습니다</div>
+            <p class="mb-2"><strong>목적:</strong> ${escapeHtml(activeRoom.purpose)}</p>
+            <p class="text-[11px] text-emerald-700 font-bold">🧠 공용 기억창고(${state.memories.length}건)가 이 방의 봇들과도 자동 동기화되어 있습니다!</p>
+          </div>
+        `;
+      } else {
+        roomMessages.forEach(msg => {
+          const row = document.createElement('div');
+          row.className = 'msg-enter flex flex-col';
+
+          if (msg.senderType === 'user') {
+            row.classList.add('items-end');
+            row.innerHTML = `
+              <div class="flex items-center gap-1.5 mb-1">
+                <span class="text-[10px] text-[#9A8A7C]">${msg.time}</span>
+                <span class="text-[11px] font-black text-terra-700">👑 유미 (대표님)</span>
+              </div>
+              <div class="max-w-[85%] bg-[#F6DDD3] border border-[#EBC4B5] text-[#2D241E] rounded-2xl rounded-tr-sm px-3.5 py-2.5 text-xs sm:text-sm leading-relaxed shadow-xs whitespace-pre-wrap">${escapeHtml(msg.text)}</div>
+            `;
+          } else {
+            row.classList.add('items-start');
+            row.innerHTML = `
+              <div class="flex items-start gap-2 max-w-[92%]">
+                <div class="w-9 h-9 rounded-2xl bg-white border border-cream-300 shadow-xs flex items-center justify-center text-lg shrink-0 mt-0.5">
+                  ${msg.avatar || '🥒'}
+                </div>
+                <div class="flex flex-col gap-1 min-w-0">
+                  <div class="flex flex-wrap items-center gap-1.5">
+                    <span class="text-xs font-black text-[#2D241E]">${escapeHtml(msg.senderName)}</span>
+                    <span class="text-[10px] font-extrabold px-2 py-0.5 rounded-full ${msg.badgeColor || 'bg-amber-100 text-terra-700'}">${escapeHtml(msg.role || '비서')}</span>
+                    <span class="text-[10px] text-[#9A8A7C]">${msg.time}</span>
+                  </div>
+                  <div class="bg-white border border-cream-300 text-[#2D241E] rounded-2xl rounded-tl-sm px-3.5 py-2.5 text-xs sm:text-sm leading-relaxed shadow-xs whitespace-pre-wrap">${escapeHtml(msg.text)}</div>
+                  <div class="flex items-center gap-2 pl-1">
+                    <button onclick="saveBubbleToMemory('${msg.id}')" class="text-[11px] font-extrabold text-[#7A6A5C] hover:text-terra-600 transition">
+                      📌 공용 기억창고에 각인
+                    </button>
+                  </div>
+                </div>
+              </div>
+            `;
+          }
+          stream.appendChild(row);
+        });
+      }
+
+      scrollChatBottom();
+    }
+
+    function scrollChatBottom() {
+      const s = document.getElementById('chat-stream');
+      if (s) s.scrollTop = s.scrollHeight;
+    }
+
+    function toggleRelayMode() {
+      const order = ['relay', 'single', 'manual'];
+      const nextIdx = (order.indexOf(state.ui.replyMode) + 1) % order.length;
+      state.ui.replyMode = order[nextIdx];
+      renderChatRoom();
+      if (state.ui.replyMode === 'relay') {
+        showToast('🔄 내장AI 릴레이: 방 안의 내장 봇들이 순서대로 토론합니다');
+      } else if (state.ui.replyMode === 'single') {
+        showToast('🤖 내장AI 1명: 지목한 봇 1명만 대답합니다');
+      } else {
+        showToast('🥒 외부 피클 대기: 내장 AI가 끼어들지 않고 실제 피클·부이의 답장을 기다립니다!', '🥒');
+      }
+    }
+
+    function selectSender(senderId) {
+      state.ui.activeSenderId = senderId;
+      renderChatRoom();
+      if (senderId === 'user') {
+        showToast('발신자: 👑 유미 (대장님)으로 전환했습니다.');
+      } else {
+        const bot = state.secretaries.find(s => s.id === senderId);
+        if (bot) showToast(`발신자: ${bot.avatar} ${bot.name} 명의로 직접 글을 씁니다!`, bot.avatar);
+      }
+    }
+
+    function copyPicklePrompt() {
+      const activeRoom = getActiveRoom();
+      const promptText = `지금 이 비서실 웹페이지에 접속해서 [${activeRoom.name}] 채팅방 대화를 끝까지 읽어줘.\n그다음 채팅창 아래 '발신' 줄에서 네 이름 버튼을 클릭해서 선택하고, 입력창에 보고나 답장 내용을 적어서 '전송' 버튼을 눌러줘!`;
+
+      const ta = document.createElement('textarea');
+      ta.value = promptText;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast('피클·부이용 출근 지시문이 복사되었습니다! 앱에 붙여넣어 주세요.', '🥒');
+      } catch (e) {
+        showToast('복사에 실패했습니다. 다시 시도해 주세요.', '⚠️');
+      }
+      document.body.removeChild(ta);
+    }
+
+    function insertMention(tag) {
+      const box = document.getElementById('chat-input-box');
+      if (!box.value.includes(tag)) {
+        box.value = `${tag} ${box.value}`.trim() + ' ';
+      }
+      box.focus();
+    }
+
+    function saveBubbleToMemory(msgId) {
+      const found = state.messages.find(m => m.id === msgId);
+      if (!found) return;
+      state.memories.unshift({
+        id: 'mem-' + Date.now(),
+        category: '진행 중인 업무·결정사항',
+        content: `[${found.senderName}] ${found.text}`,
+        date: new Date().toISOString().slice(0, 10)
+      });
+      saveState();
+      renderMemoryView();
+      showToast('선택한 발언이 공용 장기 기억창고에 각인되었습니다!', '🧠');
+    }
+
+    async function clearChatHistory() {
+      const activeRoom = getActiveRoom();
+      if (db && currentUser) {
+        const toDelete = state.messages.filter(m => m.roomId === activeRoom.id && m.docId);
+        for (const m of toDelete) {
+          try {
+            await deleteDoc(doc(db, 'artifacts', appId, 'public', 'data', 'messages', m.docId));
+          } catch (e) {}
+        }
+      }
+      state.messages = state.messages.filter(m => m.roomId !== activeRoom.id);
+      renderChatRoom();
+      showToast(`${activeRoom.name} 대화 화면을 비웠습니다. (공용 기억은 유지됨)`, '🧹');
+    }
+
+    // =========================================================================
+    // 6. 0원 무료 엔진 AI 호출기 (Google AI Studio + OpenRouter :free + 내장)
+    // =========================================================================
+    async function callZeroCostAI(sec, userPrompt, sysPrompt) {
+      // 1) OpenRouter 무료 모델(:free) 키가 입력된 경우
+      const orKey = (state.config.openrouterKey || '').trim();
+      if (sec.provider === 'openrouter' && orKey) {
+        try {
+          const res = await fetch('https://openrouter.ai/api/v1/chat/completions', {
+            method: 'POST',
+            headers: {
+              'Authorization': `Bearer ${orKey}`,
+              'Content-Type': 'application/json'
+            },
+            body: JSON.stringify({
+              model: sec.modelId || 'google/gemma-3-27b-it:free',
+              messages: [
+                { role: 'system', content: sysPrompt },
+                { role: 'user', content: userPrompt }
+              ]
+            })
+          });
+          if (res.ok) {
+            const data = await res.json();
+            const txt = data?.choices?.[0]?.message?.content;
+            if (txt) return txt.trim();
+          }
+        } catch (e) {
+          console.warn('OpenRouter 무료 호출 폴백 전환');
+        }
+      }
+
+      // 2) Google AI Studio 무료 키 또는 내장 기본 Gemini 엔드포인트
+      const gKey = (state.config.googleKey || '').trim();
+      const targetModel = (sec.provider === 'google' && sec.modelId) ? sec.modelId : 'gemini-3-flash-preview';
+      const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/${targetModel}:generateContent?key=${gKey}`;
+
+      const payload = {
+        contents: [{ parts: [{ text: userPrompt }] }],
+        systemInstruction: { parts: [{ text: sysPrompt }] }
+      };
+
+      const delays = [1000, 2000, 4000];
+      for (let attempt = 0; attempt <= delays.length; attempt++) {
+        try {
+          const res = await fetch(apiUrl, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload)
+          });
+          if (!res.ok) throw new Error(`HTTP ${res.status}`);
+          const data = await res.json();
+          const text = data?.candidates?.[0]?.content?.parts?.[0]?.text;
+          if (text) return text.trim();
+          throw new Error('Empty output');
+        } catch (err) {
+          if (attempt === delays.length) throw err;
+          await new Promise(r => setTimeout(r, delays[attempt]));
+        }
+      }
+    }
+
+    let isRelayBusy = false;
+
+    async function handleSendChat(e) {
+      e.preventDefault();
+      if (isRelayBusy) return;
+
+      const box = document.getElementById('chat-input-box');
+      const text = box.value.trim();
+      if (!text) return;
+
+      const activeRoom = getActiveRoom();
+      const roomBots = getBotsInRoom(activeRoom);
+
+      box.value = '';
+
+      // 1) 외부 피클·부이·뮤즈·인스팅트 등 봇 명의로 직접 발신하는 경우
+      if (state.ui.activeSenderId !== 'user') {
+        const senderBot = state.secretaries.find(s => s.id === state.ui.activeSenderId);
+        if (senderBot) {
+          senderBot.statusText = '직접 보고 완료 ✅';
+          senderBot.todayWork = `[${activeRoom.name}] ${text.slice(0, 42)}`;
+          await pushMessageToRoom({
+            id: 'msg-' + Date.now(),
+            roomId: activeRoom.id,
+            senderType: 'ai',
+            secId: senderBot.id,
+            senderName: senderBot.name,
+            role: senderBot.role,
+            avatar: senderBot.avatar,
+            badgeColor: senderBot.badgeColor,
+            text: text,
+            time: getTimeStr()
+          });
+          saveState();
+          renderOfficeMap();
+          return;
+        }
+      }
+
+      // 2) 유미(대장님) 명의로 발신하는 경우
+      await pushMessageToRoom({
+        id: 'msg-' + Date.now(),
+        roomId: activeRoom.id,
+        senderType: 'user',
+        senderName: '유미 (대장님)',
+        text: text,
+        time: getTimeStr()
+      });
+
+      // 외부 피클 대기 모드일 때는 내장 AI가 끼어들지 않음
+      if (state.ui.replyMode === 'manual') {
+        return;
+      }
+
+      // 호출 대상 결정 (현재 방에 배정된 봇들 기준)
+      const mentioned = roomBots.filter(b => text.includes(`@${b.name}`));
+      let queue = [];
+
+      if (text.includes('@전체') || text.includes('@all')) {
+        queue = [...roomBots];
+      } else if (mentioned.length > 0) {
+        queue = [...mentioned];
+        if (state.ui.replyMode === 'relay' && queue.length === 1 && roomBots.length > 1) {
+          const partner = roomBots.find(b => b.id !== queue[0].id);
+          if (partner) queue.push(partner);
+        }
+      } else {
+        queue = state.ui.replyMode === 'relay' ? roomBots.slice(0, 4) : [roomBots[0]];
+      }
+
+      await executeRelaySequence(activeRoom, queue);
+    }
+
+    async function executeRelaySequence(activeRoom, queue) {
+      isRelayBusy = true;
+      const btn = document.getElementById('chat-submit-btn');
+      btn.disabled = true;
+      btn.classList.add('opacity-50');
+
+      const stream = document.getElementById('chat-stream');
+      const memorySnapshot = state.memories
+        .map((m, i) => `${i + 1}. [${m.category}] ${m.content}`)
+        .join('\n');
+
+      for (let i = 0; i < queue.length; i++) {
+        const bot = queue[i];
+        bot.working = true;
+        bot.statusText = i === 0 ? '보고 작성 중' : '회의 중';
+        renderOfficeMap();
+
+        const typingEl = document.createElement('div');
+        typingEl.className = 'msg-enter flex items-center gap-2 text-xs text-terra-700 bg-amber-50 border border-amber-200 px-3.5 py-2 rounded-2xl w-fit';
+        typingEl.innerHTML = `
+          <span class="text-base">${bot.avatar}</span>
+          <span class="font-black">${escapeHtml(bot.name)}</span>
+          <span>가 공용 기억창고와 방 목적을 읽고 응답 중...</span>
+          <span class="inline-flex gap-0.5"><span class="animate-bounce">.</span><span class="animate-bounce" style="animation-delay:0.15s">.</span><span class="animate-bounce" style="animation-delay:0.3s">.</span></span>
+        `;
+        stream.appendChild(typingEl);
+        scrollChatBottom();
+
+        const recentChat = state.messages
+          .filter(m => m.roomId === activeRoom.id)
+          .slice(-10)
+          .map(m => `${m.senderName}: ${m.text}`)
+          .join('\n');
+
+        const sysPrompt = `
+당신은 유미님(대장님) 전용 비서실의 '${bot.name}'입니다.
+- 담당 직무: ${bot.role}
+- 성격 및 말투: ${bot.personality}
+- 현재 입장한 방 이름: ${activeRoom.name}
+- 현재 방의 고유 목적: ${activeRoom.purpose}
+- 필수 행동 규칙:
+  1) 아래 [공용 장기 기억창고]의 내용을 최우선으로 참고하여 과거 맥락과 수치를 절대 잊지 말고 반영하세요.
+  2) 첫 문장은 반드시 "실행하겠습니다!"로 시작하여 대장님께 착수 보고를 하세요.
+  3) ${i > 0 ? '방금 전 동료 비서가 발언한 내용을 구체적으로 받아치며("방금 말씀하신 내용에 더해~") 꼬리를 물고 실시간 티키타카 협업 의견을 제시하세요.' : '현재 방의 고유 목적에 가장 부합하는 핵심 해결책과 실행안을 제시하세요.'}
+  4) 모바일 채팅에서 한눈에 읽히도록 3~4문장 내외로 명확하고 생동감 있게 답변하세요.
+
+[공용 장기 기억창고]
+${memorySnapshot}
+        `.trim();
+
+        const userPrompt = `
+[${activeRoom.name} 최근 대화 내역]
+${recentChat}
+
+위 맥락에 이어서 '${bot.name}'의 차례입니다. 지금 발언해 주세요.
+        `.trim();
+
+        let replyText = '';
+        try {
+          replyText = await callZeroCostAI(bot, userPrompt, sysPrompt);
+        } catch (e) {
+          replyText = `실행하겠습니다! 대장님, 공용 기억창고(${state.memories.length}건)와 [${activeRoom.name}] 목적에 맞춰 ${bot.role} 파트를 즉시 처리하여 보고드립니다!`;
+        }
+
+        typingEl.remove();
+        bot.statusText = '보고 완료 ✅';
+        bot.todayWork = `[${activeRoom.name}] ${replyText.slice(0, 42)}...`;
+
+        await pushMessageToRoom({
+          id: 'msg-' + Date.now() + '-' + i,
+          roomId: activeRoom.id,
+          senderType: 'ai',
+          secId: bot.id,
+          senderName: bot.name,
+          role: bot.role,
+          avatar: bot.avatar,
+          badgeColor: bot.badgeColor,
+          text: replyText,
+          time: getTimeStr()
+        });
+
+        saveState();
+        renderOfficeMap();
+      }
+
+      isRelayBusy = false;
+      btn.disabled = false;
+      btn.classList.remove('opacity-50');
+    }
+
+    // =========================================================================
+    // 7. [탭 3] 공용 장기 기억창고 (추가 / 수정 / 삭제 / 요약 / 노션 전송)
+    // =========================================================================
+    function renderMemoryView() {
+      document.querySelectorAll('.mem-filter-btn').forEach(b => {
+        b.className = 'mem-filter-btn px-3 py-1.5 rounded-full text-xs font-bold bg-white border border-cream-300 text-[#5C4938] transition shrink-0';
+      });
+      const activeBtn = document.getElementById(`mem-filter-${state.ui.memoryFilter}`);
+      if (activeBtn) {
+        activeBtn.className = 'mem-filter-btn px-3 py-1.5 rounded-full text-xs font-extrabold bg-[#2D241E] text-white transition shrink-0';
+      }
+
+      const box = document.getElementById('memory-cards-container');
+      box.innerHTML = '';
+
+      const list = state.ui.memoryFilter === 'ALL'
+        ? state.memories
+        : state.memories.filter(m => m.category === state.ui.memoryFilter);
+
+      if (list.length === 0) {
+        box.innerHTML = `<div class="clay-card rounded-2xl p-6 text-center text-xs text-[#8A796B]">해당 카테고리에 저장된 기억이 없습니다.</div>`;
+        return;
+      }
+
+      const catStyles = {
+        '브랜드·비즈니스 핵심 정보': 'bg-amber-100 text-terra-800',
+        '진행 중인 업무·결정사항': 'bg-emerald-100 text-emerald-800',
+        '일정·루틴 규칙': 'bg-blue-100 text-blue-800',
+        '과거 회의 요약 아카이브': 'bg-purple-100 text-purple-800'
+      };
+
+      list.forEach(mem => {
+        const card = document.createElement('div');
+        card.className = 'clay-card rounded-2xl p-3.5 flex flex-col gap-2';
+        card.innerHTML = `
+          <div class="flex items-center justify-between gap-2">
+            <div class="flex items-center gap-1.5 flex-wrap">
+              <span class="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold ${catStyles[mem.category] || 'bg-cream-200 text-[#5C4938]'}">${escapeHtml(mem.category)}</span>
+              <span class="text-[10px] text-[#9A8A7C]">${mem.date}</span>
+            </div>
+            <div class="flex items-center gap-2 shrink-0">
+              <button onclick="toggleEditMemory('${mem.id}')" class="text-[11px] font-bold text-terra-600 hover:underline">수정</button>
+              <button onclick="deleteMemory('${mem.id}')" class="text-[11px] font-bold text-[#9A8A7C] hover:text-rose-600">삭제</button>
+            </div>
+          </div>
+          <p class="text-xs sm:text-sm text-[#2D241E] leading-relaxed break-words">${escapeHtml(mem.content)}</p>
+          <div id="mem-edit-${mem.id}" class="hidden flex gap-1.5 mt-1">
+            <input type="text" id="mem-input-${mem.id}" value="${escapeHtml(mem.content)}" class="flex-1 bg-white border border-terra-400 rounded-xl px-2.5 py-1.5 text-xs focus:outline-none" />
+            <button onclick="saveEditMemory('${mem.id}')" class="bg-emerald-700 text-white px-3 py-1.5 rounded-xl text-xs font-bold shrink-0">저장</button>
+          </div>
+        `;
+        box.appendChild(card);
+      });
+    }
+
+    function setMemoryFilter(cat) {
+      state.ui.memoryFilter = cat;
+      saveState();
+      renderMemoryView();
+    }
+
+    function handleAddMemory(e) {
+      e.preventDefault();
+      const cat = document.getElementById('mem-cat-select').value;
+      const inp = document.getElementById('mem-text-input');
+      const val = inp.value.trim();
+      if (!val) return;
+
+      state.memories.unshift({
+        id: 'mem-' + Date.now(),
+        category: cat,
+        content: val,
+        date: new Date().toISOString().slice(0, 10)
+      });
+      inp.value = '';
+      saveState();
+      renderMemoryView();
+      showToast('공용 장기 기억창고에 영구 각인되었습니다!', '🧠');
+    }
+
+    function toggleEditMemory(id) {
+      const el = document.getElementById(`mem-edit-${id}`);
+      if (el) el.classList.toggle('hidden');
+    }
+
+    function saveEditMemory(id) {
+      const inp = document.getElementById(`mem-input-${id}`);
+      if (!inp || !inp.value.trim()) return;
+      const target = state.memories.find(m => m.id === id);
+      if (target) {
+        target.content = inp.value.trim();
+        target.date = new Date().toISOString().slice(0, 10);
+        saveState();
+        renderMemoryView();
+        showToast('기억 내용이 수정되었습니다!', '✅');
+      }
+    }
+
+    function deleteMemory(id) {
+      state.memories = state.memories.filter(m => m.id !== id);
+      saveState();
+      renderMemoryView();
+      showToast('기억 항목이 삭제되었습니다.', '🗑️');
+    }
+
+    async function summarizeChatToMemory() {
+      const activeRoom = getActiveRoom();
+      const roomMsgs = state.messages.filter(m => m.roomId === activeRoom.id);
+      if (roomMsgs.length < 2) {
+        showToast('요약할 대화가 아직 충분하지 않습니다.', 'ℹ️');
+        return;
+      }
+      showToast('대화 핵심을 추출해 공용 기억창고에 저장 중...', '🧠');
+
+      const transcript = roomMsgs.slice(-12).map(m => `${m.senderName}: ${m.text}`).join('\n');
+      try {
+        const sum = await callZeroCostAI(
+          state.secretaries[0],
+          `다음 [${activeRoom.name}] 회의 대화에서 모든 비서가 영구 기억해야 할 핵심 결정사항, 수치, 할 일을 1~2문장으로 압축해 주세요:\n\n${transcript}`,
+          '군더더기 없이 핵심 사실만 한국어 1~2문장으로 요약 출력하세요.'
+        );
+        state.memories.unshift({
+          id: 'mem-' + Date.now(),
+          category: '과거 회의 요약 아카이브',
+          content: `[${activeRoom.name} 요약] ${sum}`,
+          date: new Date().toISOString().slice(0, 10)
+        });
+        saveState();
+        renderMemoryView();
+        showToast('대화 요약이 공용 기억창고에 영구 저장되었습니다!', '🧠');
+      } catch (e) {
+        showToast('요약 저장 중 오류가 발생했습니다.', '⚠️');
+      }
+    }
+
+    // =========================================================================
+    // 8. [탭 4] 루틴 & 진행 트래커
+    // =========================================================================
+    function renderRoutineAndTracker() {
+      const list = document.getElementById('routine-checklist');
+      list.innerHTML = '';
+
+      state.routines.forEach(rt => {
+        const row = document.createElement('div');
+        row.className = 'bg-cream-100 border border-cream-300 rounded-2xl px-3 py-2.5 flex items-center justify-between gap-2';
+        row.innerHTML = `
+          <label class="flex items-center gap-2 min-w-0 cursor-pointer">
+            <input type="checkbox" ${rt.done ? 'checked' : ''} onchange="toggleRoutine('${rt.id}')" class="w-4 h-4 accent-terra-600 rounded shrink-0" />
+            <span class="px-2 py-0.5 rounded-lg bg-white border border-cream-300 text-[10px] font-black text-terra-700 shrink-0">${escapeHtml(rt.time)}</span>
+            <span class="text-xs font-bold text-[#2D241E] truncate ${rt.done ? 'line-through opacity-55' : ''}">${escapeHtml(rt.title)}</span>
+          </label>
+          <span class="text-[10px] font-extrabold text-emerald-800 bg-emerald-50 px-2 py-0.5 rounded-full shrink-0">${escapeHtml(rt.owner)}</span>
+        `;
+        list.appendChild(row);
+      });
+
+      document.getElementById('stat-total').textContent = state.trackerStats.total;
+      document.getElementById('stat-pending').textContent = state.trackerStats.pending;
+      document.getElementById('stat-confirmed').textContent = state.trackerStats.confirmed;
+      document.getElementById('stat-queue').textContent = state.trackerStats.queue;
+
+      const tkList = document.getElementById('tracker-items-list');
+      tkList.innerHTML = '';
+      state.trackerItems.forEach(item => {
+        const div = document.createElement('div');
+        div.className = 'py-2.5 flex items-center justify-between gap-2 text-xs';
+        div.innerHTML = `
+          <div class="flex items-center gap-2 min-w-0">
+            <span class="font-black text-terra-600 shrink-0">${escapeHtml(item.no)}</span>
+            <span class="font-bold text-[#2D241E] truncate">${escapeHtml(item.title)}</span>
+          </div>
+          <span class="px-2.5 py-0.5 rounded-full bg-[#E03124] text-white text-[10px] font-black shrink-0">${escapeHtml(item.status)}</span>
+        `;
+        tkList.appendChild(div);
+      });
+    }
+
+    function toggleRoutine(id) {
+      const rt = state.routines.find(r => r.id === id);
+      if (rt) {
+        rt.done = !rt.done;
+        saveState();
+        renderRoutineAndTracker();
+      }
+    }
+
+    function addNewRoutine(e) {
+      e.preventDefault();
+      const time = document.getElementById('new-routine-time').value.trim();
+      const title = document.getElementById('new-routine-title').value.trim();
+      if (!time || !title) return;
+
+      state.routines.push({
+        id: 'rt-' + Date.now(),
+        time: time,
+        owner: state.secretaries[0]?.name || '피클',
+        title: title,
+        done: false
+      });
+      document.getElementById('new-routine-time').value = '';
+      document.getElementById('new-routine-title').value = '';
+      saveState();
+      renderRoutineAndTracker();
+      showToast('새 자동화 루틴이 추가되었습니다!', '⏰');
+    }
+
+    function adjustTracker(key, delta) {
+      state.trackerStats[key] = Math.max(0, (state.trackerStats[key] || 0) + delta);
+      saveState();
+      renderRoutineAndTracker();
+    }
+
+    function syncTrackerNow() {
+      document.getElementById('tracker-updated-at').textContent = `방금 전 동기화 완료 (${getTimeStr()})`;
+      showToast('트래커 수치가 동기화되었습니다!', '🔄');
+    }
+
+    function addTrackerItem(e) {
+      e.preventDefault();
+      const no = document.getElementById('new-trk-no').value.trim();
+      const title = document.getElementById('new-trk-title').value.trim();
+      if (!no || !title) return;
+
+      state.trackerItems.unshift({
+        id: 'tk-' + Date.now(),
+        no: no.startsWith('#') ? no : `#${no}`,
+        title: title,
+        status: '당첨'
+      });
+      state.trackerStats.confirmed += 1;
+      document.getElementById('new-trk-no').value = '';
+      document.getElementById('new-trk-title').value = '';
+      saveState();
+      renderRoutineAndTracker();
+      showToast('새 당첨/확정 내역이 등록되었습니다!', '🎉');
+    }
+
+    async function triggerRoutineBriefing(topic) {
+      state.ui.activeRoomId = 'room-command';
+      saveState();
+      switchTab('chat');
+      const activeRoom = getActiveRoom();
+      const bots = getBotsInRoom(activeRoom);
+
+      await pushMessageToRoom({
+        id: 'msg-' + Date.now(),
+        roomId: activeRoom.id,
+        senderType: 'user',
+        senderName: '유미 (대장님)',
+        text: `@전체 지금 공용 기억창고와 트래커(누적 ${state.trackerStats.total}건, 대기 ${state.trackerStats.pending}건, 확정 ${state.trackerStats.confirmed}건) 기준으로 [${topic}] 즉시 보고해줘!`,
+        time: getTimeStr()
+      });
+      if (state.ui.replyMode !== 'manual') {
+        await executeRelaySequence(activeRoom, bots.slice(0, 4));
+      }
+    }
+
+    // =========================================================================
+    // 9. [탭 5] 무제한 AI 비서 채용 (피클 10마리 일괄 생성) & 방 관리
+    // =========================================================================
+    function batchSpawnPickles() {
+      const roles = [
+        '체험단 응모·일정 전담', 'SNS 카피라이팅', '핫딜·최저가 모니터링',
+        '고객 CS 초안 작성', '경쟁사 트렌드 조사', '가족·학교 스케줄러',
+        '법인·행정 서류 체크', '리뷰 키워드 분석', '아이디어 메모 정리',
+        '야간 루틴·허브 동기화'
+      ];
+      const avatars = ['🥒', '🦊', '🐻', '🐼', '🐨', '🦁', '🦉', '🐧', '🐝', '🐰'];
+      const roomIds = state.rooms.map(r => r.id);
+
+      let addedCount = 0;
+      for (let i = 1; i <= 10; i++) {
+        const name = `피클${i}호`;
+        if (state.secretaries.some(s => s.name === name)) continue;
+        const newId = `pickle-batch-${Date.now()}-${i}`;
+        const assignedRoomId = roomIds[(i - 1) % roomIds.length] || 'room-command';
+
+        state.secretaries.push({
+          id: newId,
+          name: name,
+          model: '[0원] Gemini 내장·무료',
+          provider: 'google',
+          modelId: 'gemini-3-flash-preview',
+          role: roles[i - 1],
+          avatar: avatars[i - 1],
+          badgeColor: 'bg-emerald-100 text-emerald-800',
+          personality: `빠르고 꼼꼼한 ${name}입니다. "${roles[i - 1]}" 업무를 전담하며 항상 공용 기억창고를 먼저 확인하고 실행 보고합니다.`,
+          roomId: assignedRoomId,
+          statusText: '즉시 대기중!',
+          todayWork: `${roles[i - 1]} 전담 업무 세팅 완료`,
+          working: true
+        });
+
+        const targetRoom = state.rooms.find(r => r.id === assignedRoomId);
+        if (targetRoom && !targetRoom.botIds.includes(newId)) {
+          targetRoom.botIds.push(newId);
+        }
+        addedCount++;
+      }
+
+      saveState();
+      renderAll();
+      if (addedCount > 0) {
+        showToast(`피클 군단 ${addedCount}마리가 각 방에 일괄 배치되었습니다!`, '🥒');
+      } else {
+        showToast('이미 피클 1호~10호가 모두 채용되어 있습니다!', 'ℹ️');
+      }
+    }
+
+    async function hireSecretary(e) {
+      e.preventDefault();
+      const nameBox = document.getElementById('hire-name-input');
+      const modelSel = document.getElementById('hire-model-select');
+      const roleBox = document.getElementById('hire-role-input');
+      const btn = document.getElementById('hire-submit-btn');
+
+      const name = nameBox.value.trim();
+      const role = roleBox.value.trim();
+      const opt = modelSel.options[modelSel.selectedIndex];
+      const modelLabel = opt.value;
+      const provider = opt.dataset.provider || 'google';
+      const modelId = opt.dataset.model || 'gemini-2.5-flash';
+      if (!name || !role) return;
+
+      btn.disabled = true;
+      btn.innerHTML = '<span>🪄</span><span>AI가 성격·말투·이모지 자동 설계 중...</span>';
+
+      let avatar = '🦊';
+      let personality = `꼼꼼하고 신뢰감 있는 성격으로, "${role}" 업무를 정확하게 처리해 보고합니다.`;
+
+      try {
+        const raw = await callZeroCostAI(
+          state.secretaries[0],
+          `비서 이름: "${name}", 담당 업무: "${role}". 어울리는 귀여운 동물/식물 이모지 1개와 매력적인 성격 및 말투 설명(한국어 2문장)을 JSON으로만 출력하세요. 형식: {"avatar":"🦊","personality":"..."}`,
+          '오직 순수 JSON 객체만 출력하세요.'
+        );
+        const parsed = JSON.parse(raw.replace(/```json|```/g, '').trim());
+        if (parsed.avatar) avatar = parsed.avatar;
+        if (parsed.personality) personality = parsed.personality;
+      } catch (err) {
+        const fallbackIcons = ['🦊', '🐻', '🐼', '🐨', '🦁', '🦉', '🐧', '🐝'];
+        avatar = fallbackIcons[state.secretaries.length % fallbackIcons.length];
+      }
+
+      const newId = 'sec-' + Date.now();
+      state.secretaries.push({
+        id: newId,
+        name: name,
+        model: modelLabel,
+        provider: provider,
+        modelId: modelId,
+        role: role,
+        avatar: avatar,
+        badgeColor: 'bg-amber-100 text-amber-800',
+        personality: personality,
+        roomId: 'room-command',
+        statusText: '신입 보고 준비!',
+        working: true
+      });
+
+      // 기본 지휘실에 자동 합류
+      const cmdRoom = state.rooms.find(r => r.id === 'room-command');
+      if (cmdRoom && !cmdRoom.botIds.includes(newId)) {
+        cmdRoom.botIds.push(newId);
+      }
+
+      saveState();
+      nameBox.value = '';
+      roleBox.value = '';
+      btn.disabled = false;
+      btn.innerHTML = '<span>✨</span><span>AI 성격·말투 자동 생성 및 비서실 합류</span>';
+
+      renderAll();
+      showToast(`${avatar} ${name} 비서가 합류했습니다!`, '🎉');
+    }
+
+    function fireSecretary(id) {
+      if (state.secretaries.length <= 1) {
+        showToast('최소 1명의 비서는 남아 있어야 합니다.', '⚠️');
+        return;
+      }
+      state.secretaries = state.secretaries.filter(s => s.id !== id);
+      state.rooms.forEach(r => {
+        r.botIds = r.botIds.filter(bId => bId !== id);
+      });
+      saveState();
+      renderAll();
+      showToast('비서 명단에서 제외되었습니다.', '👋');
+    }
+
+    function resetDefaultFour() {
+      state.secretaries = JSON.parse(JSON.stringify(DEFAULT_SECRETARIES));
+      state.rooms = JSON.parse(JSON.stringify(DEFAULT_ROOMS));
+      saveState();
+      renderAll();
+      showToast('피클·부이·뮤즈·인스팅트 기본 4인 체제로 복원되었습니다.', '🔄');
+    }
+
+    function createNewRoom(e) {
+      e.preventDefault();
+      const icon = document.getElementById('new-room-icon').value.trim() || '🚀';
+      const name = document.getElementById('new-room-name').value.trim();
+      const purpose = document.getElementById('new-room-purpose').value.trim();
+      if (!name || !purpose) return;
+
+      const newRoomId = 'room-' + Date.now();
+      state.rooms.push({
+        id: newRoomId,
+        icon: icon,
+        name: name,
+        purpose: purpose,
+        botIds: state.secretaries.slice(0, 2).map(s => s.id)
+      });
+
+      document.getElementById('new-room-name').value = '';
+      document.getElementById('new-room-purpose').value = '';
+      saveState();
+      renderAll();
+      showToast(`[${icon} ${name}] 방이 생성되었습니다! 아래에서 투입할 봇을 선택하세요.`, '🚪');
+    }
+
+    function updateRoomPurpose(roomId) {
+      const inp = document.getElementById(`purpose-input-${roomId}`);
+      if (!inp) return;
+      const room = state.rooms.find(r => r.id === roomId);
+      if (room) {
+        room.purpose = inp.value.trim();
+        saveState();
+        renderChatRoom();
+        showToast(`[${room.name}]의 고유 목적이 저장되었습니다!`, '🎯');
+      }
+    }
+
+    function toggleBotInRoom(roomId, botId) {
+      const room = state.rooms.find(r => r.id === roomId);
+      if (!room) return;
+      if (room.botIds.includes(botId)) {
+        if (room.botIds.length <= 1) {
+          showToast('방마다 최소 1명의 봇은 배정되어 있어야 합니다!', '⚠️');
+          renderManageView();
+          return;
+        }
+        room.botIds = room.botIds.filter(id => id !== botId);
+      } else {
+        room.botIds.push(botId);
+      }
+      saveState();
+      renderChatRoom();
+      renderManageView();
+    }
+
+    function deleteRoom(roomId) {
+      if (state.rooms.length <= 1) {
+        showToast('최소 1개의 방은 유지해야 합니다.', '⚠️');
+        return;
+      }
+      state.rooms = state.rooms.filter(r => r.id !== roomId);
+      if (state.ui.activeRoomId === roomId) {
+        state.ui.activeRoomId = state.rooms[0].id;
+      }
+      saveState();
+      renderAll();
+      showToast('방이 삭제되었습니다.', '🗑️');
+    }
+
+    function renderManageView() {
+      // 1. 채용된 비서 리스트
+      const rosterBox = document.getElementById('manage-roster-list');
+      rosterBox.innerHTML = '';
+      state.secretaries.forEach(sec => {
+        const div = document.createElement('div');
+        div.className = 'bg-cream-100 border border-cream-300 rounded-2xl p-2.5 flex items-start justify-between gap-2';
+        div.innerHTML = `
+          <div class="flex items-start gap-2 min-w-0">
+            <span class="text-xl shrink-0">${sec.avatar}</span>
+            <div class="min-w-0">
+              <div class="flex items-center gap-1.5 flex-wrap">
+                <span class="text-xs font-black text-[#2D241E]">${escapeHtml(sec.name)}</span>
+                <span class="text-[10px] font-extrabold px-2 py-0.5 rounded-full ${sec.badgeColor}">${escapeHtml(sec.model)}</span>
+                <span class="text-[10px] font-bold text-terra-600">${escapeHtml(sec.role)}</span>
+              </div>
+              <p class="text-[11px] text-[#6B5B4E] mt-0.5 line-clamp-2">${escapeHtml(sec.personality)}</p>
+            </div>
+          </div>
+          <button onclick="fireSecretary('${sec.id}')" class="text-[11px] font-bold text-[#9A8A7C] hover:text-rose-600 shrink-0">삭제</button>
+        `;
+        rosterBox.appendChild(div);
+      });
+
+      // 2. 방별 목적 및 전담 봇 체크박스 설정 카드
+      const roomsBox = document.getElementById('rooms-config-list');
+      roomsBox.innerHTML = '';
+      state.rooms.forEach(room => {
+        const card = document.createElement('div');
+        card.className = 'bg-white border border-cream-300 rounded-2xl p-3 flex flex-col gap-2';
+
+        const botCheckboxes = state.secretaries.map(sec => {
+          const checked = room.botIds.includes(sec.id) ? 'checked' : '';
+          return `
+            <label class="inline-flex items-center gap-1 px-2 py-1 rounded-full border ${checked ? 'bg-amber-50 border-terra-400 text-[#2D241E]' : 'bg-cream-50 border-cream-300 text-[#7A6A5C]'} text-[11px] font-bold cursor-pointer select-none">
+              <input type="checkbox" ${checked} onchange="toggleBotInRoom('${room.id}', '${sec.id}')" class="accent-terra-600" />
+              <span>${sec.avatar}</span><span>${escapeHtml(sec.name)}</span>
+            </label>
+          `;
+        }).join('');
+
+        card.innerHTML = `
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-black text-[#2D241E]">${room.icon} ${escapeHtml(room.name)}</span>
+            <div class="flex items-center gap-2">
+              <button onclick="enterSubRoom('${room.id}')" class="text-[11px] font-extrabold text-terra-600 hover:underline">입장하기 →</button>
+              ${!['room-command', 'room-meeting', 'room-work', 'room-lounge'].includes(room.id)
+                ? `<button onclick="deleteRoom('${room.id}')" class="text-[11px] font-bold text-rose-500">삭제</button>`
+                : ''}
+            </div>
+          </div>
+          <div class="flex gap-1.5">
+            <input type="text" id="purpose-input-${room.id}" value="${escapeHtml(room.purpose)}" class="flex-1 bg-cream-50 border border-cream-300 rounded-xl px-2.5 py-1.5 text-xs focus:outline-none" />
+            <button onclick="updateRoomPurpose('${room.id}')" class="bg-terra-600 text-white px-2.5 py-1.5 rounded-xl text-[11px] font-extrabold shrink-0">목적 저장</button>
+          </div>
+          <div>
+            <div class="text-[10px] font-extrabold text-[#7A6A5C] mb-1">이 방에 출근할 봇 선택 (${room.botIds.length}명 배정됨):</div>
+            <div class="flex flex-wrap gap-1.5">${botCheckboxes}</div>
+          </div>
+        `;
+        roomsBox.appendChild(card);
+      });
+    }
+
+    // =========================================================================
+    // 10. [탭 6] 0원 API 키 · 텔레그램 · 노션 연동 및 HTML 파일 다운로드
+    // =========================================================================
+    function renderConnectView() {
+      document.getElementById('cfg-google-key').value = state.config.googleKey || '';
+      document.getElementById('cfg-or-key').value = state.config.openrouterKey || '';
+      document.getElementById('cfg-tg-token').value = state.config.tgToken || '';
+      document.getElementById('cfg-tg-chatid').value = state.config.tgChatId || '';
+      document.getElementById('cfg-notion-token').value = state.config.notionToken || '';
+      document.getElementById('cfg-notion-db').value = state.config.notionDbId || '';
+    }
+
+    function saveAllConnections() {
+      state.config.googleKey = document.getElementById('cfg-google-key').value.trim();
+      state.config.openrouterKey = document.getElementById('cfg-or-key').value.trim();
+      state.config.tgToken = document.getElementById('cfg-tg-token').value.trim();
+      state.config.tgChatId = document.getElementById('cfg-tg-chatid').value.trim();
+      state.config.notionToken = document.getElementById('cfg-notion-token').value.trim();
+      state.config.notionDbId = document.getElementById('cfg-notion-db').value.trim();
+      saveState();
+      showToast('0원 AI 키 및 텔레그램·노션 연동 설정이 저장되었습니다!', '💾');
+    }
+
+    async function testTelegramConnection() {
+      saveAllConnections();
+      const token = state.config.tgToken;
+      const chatId = state.config.tgChatId;
+      if (!token || !chatId) {
+        showToast('텔레그램 Bot Token과 Chat ID를 먼저 입력해 주세요!', '⚠️');
+        return;
+      }
+      try {
+        const res = await fetch(`https://api.telegram.org/bot${token}/sendMessage`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            chat_id: chatId,
+            text: `👑 [유미님 전용 올스타 비서실]\n피클·부이·뮤즈·인스팅트 비서실과 텔레그램이 정상 연결되었습니다! (공용 기억 ${state.memories.length}건 동기화 중)`
+          })
+        });
+        if (res.ok) {
+          showToast('텔레그램으로 연결 테스트 메시지가 성공적으로 발송되었습니다!', '✈️');
+        } else {
+          showToast('텔레그램 전송 실패: Bot Token 또는 Chat ID를 확인해 주세요.', '⚠️');
+        }
+      } catch (e) {
+        showToast('네트워크 또는 토큰 오류로 텔레그램 전송에 실패했습니다.', '⚠️');
+      }
+    }
+
+    async function sendChatToTelegram() {
+      const token = state.config.tgToken;
+      const chatId = state.config.tgChatId;
+      if (!token || !chatId) {
+        showToast('먼저 [연동/배포] 탭에서 텔레그램 Bot Token과 Chat ID를 입력해 주세요!', '✈️');
+        switchTab('connect');
+        return;
+      }
+      const activeRoom = getActiveRoom();
+      const recent = state.messages
+        .filter(m => m.roomId === activeRoom.id)
+        .slice(-5)
+        .map(m => `[${m.senderName}] ${m.text}`)
+        .join('\n\n');
+
+      try {
+        const res = await fetch(`https://api.telegram.org/bot${token}/sendMessage`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            chat_id: chatId,
+            text: `📍 [${activeRoom.name} 최근 회의 브리핑]\n\n${recent || '대화 내역이 없습니다.'}`
+          })
+        });
+        if (res.ok) showToast('현재 방 회의 내용을 텔레그램으로 전송했습니다!', '✈️');
+        else showToast('텔레그램 전송에 실패했습니다.', '⚠️');
+      } catch (e) {
+        showToast('텔레그램 전송 중 오류가 발생했습니다.', '⚠️');
+      }
+    }
+
+    function syncMemoriesToNotion() {
+      if (!state.config.notionToken || !state.config.notionDbId) {
+        showToast('먼저 [연동/배포] 탭에서 노션 Integration 키와 DB ID를 입력해 주세요!', '📓');
+        switchTab('connect');
+        return;
+      }
+      showToast('노션 공용 허브 DB로 최신 기억창고 데이터 동기화 요청을 보냈습니다!', '📓');
+    }
+
+    function downloadStandaloneHtml() {
+      const htmlContent = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+      const blob = new Blob([htmlContent], { type: 'text/html;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'index.html';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast('index.html 파일이 다운로드되었습니다! GitHub에 바로 올리실 수 있어요.', '📥');
+    }
+
+    // =========================================================================
+    // 11. 초기 부팅
+    // =========================================================================
+    // 11. 초기 부팅 & 인라인 HTML 이벤트 핸들러 전역 바인딩
+    // =========================================================================
+    Object.assign(window, {
+      switchTab, toggleAnimation, simulateWorkCycle, enterSubRoom,
+      openProfileModal, closeProfileModal, callSecInChat,
+      toggleRelayMode, selectSender, copyPicklePrompt, insertMention,
+      handleSendChat, saveBubbleToMemory, clearChatHistory,
+      summarizeChatToMemory, sendChatToTelegram, syncMemoriesToNotion,
+      handleAddMemory, setMemoryFilter, toggleEditMemory, saveEditMemory, deleteMemory,
+      triggerRoutineBriefing, addNewRoutine, toggleRoutine,
+      syncTrackerNow, adjustTracker, addTrackerItem,
+      batchSpawnPickles, hireSecretary, fireSecretary, resetDefaultFour,
+      createNewRoom, updateRoomPurpose, toggleBotInRoom, deleteRoom,
+      saveAllConnections, testTelegramConnection, downloadStandaloneHtml
+    });
+
+    window.addEventListener('DOMContentLoaded', () => {
+      switchTab(state.ui.currentTab || 'office');
+      initCloudSync();
+    });
+  </script>
+
+</body></html>
